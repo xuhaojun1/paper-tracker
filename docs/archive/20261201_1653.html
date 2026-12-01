@@ -1,0 +1,515 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Tracker 论文速递</title><style>
+:root {
+  --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#667085; --border:#e5e7eb; --acc:#2563eb;
+}
+:root[data-theme="dark"] {
+  --bg:#0b0f17; --card:#111827; --text:#e5e7eb; --muted:#9ca3af; --border:#1f2937; --acc:#2563eb;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);
+  font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;line-height:1.6;}
+.container{max-width:900px;margin:0 auto;padding:18px;}
+.header{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:8px 0 16px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}
+.badge{font-size:12px;color:#111827;background:var(--acc);padding:2px 8px;border-radius:999px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.title{font-weight:700;margin:0 0 6px 0;font-size:18px}
+.meta-line{color:var(--muted);font-size:13px;margin:2px 0}
+.links a{color:var(--acc);text-decoration:none;margin-right:12px}
+.detail{margin-top:10px;background:rgba(2,6,23,.03);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+summary{cursor:pointer;color:var(--acc)}
+.mono{white-space:pre-wrap;background:rgba(2,6,23,.03);border:1px solid var(--border);padding:10px;border-radius:10px}
+.row{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width: 860px) {
+  .row-2{grid-template-columns:1fr 1fr}
+}
+.footer{color:var(--muted);font-size:13px;margin:20px 0 10px}
+.hr{height:1px;background:var(--border);margin:14px 0}
+.history-list a{display:block;color:var(--acc);text-decoration:none;margin:4px 0}
+.controls{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--border);background:var(--card);padding:6px 10px;border-radius:10px;cursor:pointer;color:var(--text)}
+.btn:hover{border-color:var(--acc)}
+</style>
+<script>
+(function() {
+  const root = document.documentElement;
+  function apply(t) {
+    if (t==='dark') root.setAttribute('data-theme','dark');
+    else if (t==='light') root.removeAttribute('data-theme');
+    else {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        root.setAttribute('data-theme','dark');
+      else root.removeAttribute('data-theme');
+    }
+  }
+  let t = localStorage.getItem('theme') || 'light';
+  if (!['light','dark','auto'].includes(t)) t='light';
+  apply(t);
+  window.__toggleTheme = function() {
+    let cur = localStorage.getItem('theme') || 'light';
+    if (cur==='light') cur='dark';
+    else if (cur==='dark') cur='auto';
+    else cur='light';
+    localStorage.setItem('theme', cur);
+    apply(cur);
+    const el=document.getElementById('theme-label');
+    if(el) el.textContent = cur.toUpperCase();
+  }
+  window.__expandAll = function(open) {
+    document.querySelectorAll('details').forEach(d => d.open = !!open);
+  }
+})();
+</script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Paper Tracker 论文速递</h1>
+      <div style="display:flex;gap:10px;align-items:center">
+        
+<div class="controls">
+  <button class="btn" onclick="__toggleTheme()">Theme: <span id="theme-label" style="margin-left:6px">AUTO</span></button>
+  <button class="btn" onclick="__expandAll(true)">Expand All</button>
+  <button class="btn" onclick="__expandAll(false)">Collapse All</button>
+</div>
+
+        <span class="badge">2026-12-01 16:53</span>
+      </div>
+    </div>
+    <div class="hr"></div>
+    <div>Snapshot: 20261201_1653</div>
+    <div class="row"><div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>ALV: Advancing Whole-Body Intelligence in Reverse, from Action to Language to Vision</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Cao Zhuo, Zhang Yingsheng, Qi Zekun, Chen Xuchuan, Li Zekai, Liu Dairu, Yu Ruixi, Niu Luyang, Wang He, Yi Li</div>
+<div class="meta-line">First: 2026-11-26T19:00:00.000Z · Latest: 2026-11-30T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.37854">Abs</a> · <a href="https://arxiv.org/pdf/2611.37854">PDF</a> · <a href="https://github.com/GalaxyGeneralRobotics/ALV">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://galaxygeneralrobotics.github.io/alv/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Vision-language-action and world-action models have advanced robotic manipulation by learning from large-scale demonstrations. Yet extending this recipe to humanoids is challenging: whole-body demonstrations are scarce, and imperfect motion can compromise balance. We argue that whole-body intelligence should instead be built from the body up, establishing reliable motor capabilities before introducing language and vision. We present ALV, a progressive framework that learns Action, Language, and Vision in this order. First, we construct an execution-grounded action space from tracker-verified motion. We then train a language-conditioned flow policy that generates and continually reconditions whole-body motion from instructions and proprioception, enabling interactive control as intent changes. Finally, we introduce visual conditioning and post-train the generative backbone on teleoperated demonstrations. Experiments show that ALV generates realistic motions with strong execution robustness across trackers, perturbations, and long horizons, while significantly improving online instruction switching. Furthermore, the learned motion prior enhances subsequent VLA training, achieving first-class performance among humanoid models. ALV offers a bottom-up path toward humanoid whole-body intelligence, where higher-level capabilities build upon reliable motion.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Vision-language-action and world-action models have advanced robotic manipulation by learning from large-scale demonstrations.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Zichen Tian, Yudong Lu, Xuansheng Wu, Na Zou, Xia Hu, Guanchu Wang, Qianru Sun</div>
+<div class="meta-line">First: 2026-11-24T19:00:00.000Z · Latest: 2026-12-01T00:00:00.000Z</div>
+<div class="meta-line">Comments: 45 pages. Phase 1 technical report. Project page: https://datamllab.github.io/LoopTitan/ ; code: https://github.com/datamllab/LoopTitan ; models: https://huggingface.co/NaturalScale</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.34821">Abs</a> · <a href="https://arxiv.org/pdf/2611.34821">PDF</a> · <a href="https://github.com/datamllab/LoopTitan">Code1</a> · <a href="https://huggingface.co/NaturalScale">Code2</a> · <a href="https://huggingface.co/huggingface">Code3</a> · <a href="https://datamllab.github.io/LoopTitan/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Looped Mixture-of-Experts (MoE) architectures revisit layer parameters across depths. This design increases effective depth without adding parameters. Recent looped MoE studies report substantial gains over the standard MoE at matched budgets (parameters, FLOPs and KV cache). However, the reported gains still confound parameter revisit with other design choices, e.g., network shape and residual scale. We ask, what does parameter revisit itself buy? Using matched non-revisit controls, we find that parameter revisit itself buys almost nothing. We argue that revisit only offers a freedom an MoE already has, i.e., trading experts for depth (more layers, fewer experts each) at fixed parameters. First, at matched budgets, we decompose the state-of-the-art looped recipe, with revisit last. A non-revisit control retains all the gain. Most comes from network shape, and the rest from residual scale. We prove this scale acts as a lower learning rate on revisited layers. This helps under AdamW&#x27;s uneven layer step sizes, but disappears under Muon, which keeps them nearly equal. Second, beyond matched budgets, we evaluate revisit by adding compute at fixed parameters. One extra visit gains more than doubling the experts. Yet without revisit, a deeper standard MoE at equal parameters and compute obtains 90.2% of that gain under Muon. Overall, gains come from network shape, the optimizer and added compute, which a standard MoE can adopt. Accordingly, we propose LoopTitan-Base as a stronger MoE baseline. Under Muon, it matches the strongest looped recipe without revisit or residual scale. We open-source LoopTitan and release 17 pretrained models (including LoopTitan-Base and the control). Our experiment record is public as GitHub issues, with predictions pre-registered and the full exploration history kept. This is our Phase 1 technical report, laying the foundation for follow-up studies.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Looped Mixture-of-Experts (MoE) architectures revisit layer parameters across depths.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>Mundo: Towards Customizable World Models</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Yihang Luo, Zunnan Xu, Shangchen Zhou, Yushi Lan, Kang Liao, Zerui Gong, Xiao-Ming Wu, Qingyi Tao, Zhonghua Wu, Bixuan Jin, Fei Wang, Zhi Hou, Xiaogang Wang, Xingang Pan, Chen Change Loy</div>
+<div class="meta-line">First: 2026-11-26T19:00:00.000Z · Latest: 2026-12-01T00:00:00.000Z</div>
+<div class="meta-line">Comments: Project page: https://mundo-world-model.github.io/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.37932">Abs</a> · <a href="https://arxiv.org/pdf/2611.37932">PDF</a> · <a href="https://github.com/Luo-Yihang/Mundo">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://mundo-world-model.github.io/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">World models simulate how environments evolve under actions and physical conditions. Existing video models capture rich appearance and motion priors, but implicit scene states limit direct control over the objects and physical properties that determine an interaction. We present Mundo, a customizable world model that represents objects and their physical properties in an editable, executable scene program. Given context views of a scene, a vision-language agent recovers the object layout and refines it through automatic visual verification and numerical fitting. The program separates spatial layout and physical properties from appearance, allowing a coarse geometric proxy to support interaction while the images retain scene detail. Executing the program computes motion and contact under specified actions, forces, and physical settings. The resulting states are rendered as proxy frames that guide a video model, with the context views providing appearance references. Mundo supports spatial exploration and controllable physical simulation, while outperforming existing methods in 3D proxy reconstruction and camera-controlled video generation.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">World models simulate how environments evolve under actions and physical conditions.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>Native Scalable Memory Models with Transformers</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Ziyang Xu, Lucia Cascone, Aniello Castiglione, Michele Nappi, Wenyu Liu, Xinggang Wang</div>
+<div class="meta-line">First: 2026-11-26T19:00:00.000Z · Latest: 2026-12-01T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.37432">Abs</a> · <a href="https://arxiv.org/pdf/2611.37432">PDF</a> · <a href="https://github.com/hustvl/MeT">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://hustvl.github.io/MeT">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We introduce Memory Transformer (MeT), a novel method for native visual memory modeling that opens a new scaling dimension for vision Transformers. Its hierarchical memory maintains recurrent states updated from spatial features and returned through residual readouts, making persistent context an intrinsic part of the representation hierarchy. A separate hidden-state width controls memory capacity independently of backbone width and depth, while the retained state remains bounded as the input sequence grows. MeT reveals two complementary scaling trends: increasing memory capacity consistently improves accuracy at a fixed spatial backbone, and larger models deliver further gains at matched memory widths. Studies spanning three model sizes and fifteen capacity configurations demonstrate these gains with compact states and low computational overhead relative to same-size ViTs; per-frame latency remains nearly unchanged during memory scaling. On THUMOS14 and SSv2, MeT-Large outperforms state-of-the-art methods in accuracy, improving mAP and Top-1 accuracy over same-size ViTs by 6.69 and 26.91, respectively, with comparable parameter counts, GFLOPs, and GPU peak. Compared with TRecViT-Large, MeT-Large uses 92.7% less persistent state and provides approximately 3.0times faster causal framewise inference. MeT establishes native visual memory as an independently scalable architectural resource, opening a direct route to stronger visual models. Project page at https://hustvl.github.io/MeT.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">We introduce Memory Transformer (MeT), a novel method for native visual memory modeling that opens a new scaling dimension for vision Transformers.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>ZETA: Towards Real-time AGI in the Frontier AAA Game with Zeroth Embodied Task Agent</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Jiahao Lu, Shicheng Fang, Jiajun Chen, Chuanyuan Tan, Chunbiao Feng, JingJing Gong, Yining Zheng, Yuxin Wang, Xipeng Qiu</div>
+<div class="meta-line">First: 2026-11-25T19:00:00.000Z · Latest: 2026-12-01T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.36517">Abs</a> · <a href="https://arxiv.org/pdf/2611.36517">PDF</a> · <a href="https://github.com/OpenMOSS/MOSS-ZETA">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://openmoss.ai/MOSS-ZETA/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Frontier AAA games provide a challenging testbed for artificial general intelligence (AGI), requiring agents to master diverse skills, interact with dynamic environments in real time, and pursue complex objectives over extended temporal horizons. While recent game agents have demonstrated promising capabilities in small-scale games and isolated segments of AAA titles, sustained gameplay remains challenging due to highly state-dependent action semantics and the tension between real-time responsiveness and long-horizon reasoning. To address these challenges, we introduce ZETA (Zeroth Embodied Task Agent), a generalist embodied agent powered by our trained vision-language model, MOSS-ZETA-preview. ZETA adopts a dual-system architecture that decouples fast, reactive control (System 1) from long-horizon reasoning and memory management (System 2), allowing the agent to respond to immediate environmental changes while maintaining persistent task awareness. Furthermore, we introduce a dual-path inference infrastructure that addresses KV cache inconsistency arising from history compression, enabling efficient inference over prolonged interactions. ZETA successfully completes 20 hours of main-story gameplay in Grand Theft Auto V (GTA V) and demonstrates promising cross-game generalization to Grand Theft Auto VI (GTA VI) in live-streamed gameplay. We release our dual-system agent framework and inference infrastructure, with the model weights to follow upon the official model release. As a bonus, we release gameplay trajectories collected by ZETA in GTA VI to facilitate future research on world models.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Frontier AAA games provide a challenging testbed for artificial general intelligence (AGI), requiring agents to master diverse skills, interact with dynamic environments in real time, and pursue complex objectives over extended temporal horizons.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>Reconsolidatable Streaming 3D Reconstruction</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Yihang Chen, Lin-Zhuo Chen, Jian Gao, Jiacheng Dong, Yao Yao, Nan Xue, Xing Zhu, Yujun Shen, Yinghao Xu</div>
+<div class="meta-line">First: 2026-11-25T19:00:00.000Z · Latest: 2026-11-30T00:00:00.000Z</div>
+<div class="meta-line">Comments: Project page: https://technology.robbyant.com/lingbot-map-v2 Code: https://github.com/Robbyant/lingbot-map-v2</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.36099">Abs</a> · <a href="https://arxiv.org/pdf/2611.36099">PDF</a> · <a href="https://github.com/Robbyant/lingbot-map-v2">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://technology.robbyant.com/lingbot-map-v2">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">In this work, we enhance LingBot-Map with a reconsolidation mechanism, yielding LingBot-Map 2.0. Underlying this design is the observation that popular streaming reconstruction systems process each frame in a single pass, which often causes errors to accumulate over time. Instead, we adopt a hierarchical strategy in which the lower layers inherit the streaming capability of LingBot-Map, while the upper layers can switch between a streaming mode and a reconsolidation mode. The two modes share identical weights and differ only in the use of causal versus bidirectional attention. As a result, reconsolidation can be triggered at any time step, upon which the upper layers jointly re-process all selected keyframes and update the KV cache with the refined results, ensuring that subsequent streaming steps always benefit from the most up-to-date context. This capability, termed Geometric Context Reconsolidation (GCR), makes drift correction a native part of the model design, obviating the need for offline refinement. Alongside GCR, we also strengthen the base model of LingBot-Map 2.0, which outperforms existing streaming reconstruction counterparts across nine settings on seven datasets. Notably, our proposed feed-forward reconsolidation alone, without iterative optimization or an external back-end, suffices to lift LingBot-Map 2.0 above loop-closure-equipped streaming methods and offline models on most benchmarks.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">In this work, we enhance LingBot-Map with a reconsolidation mechanism, yielding LingBot-Map 2.0.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>PAN 2: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: PAN Team, Jiuhai Chen, Mingkai Deng, Zeyu Feng, Yi Gu, Matt Gwilliam, Guangyi Liu, Hongyi Xu, Zhiyang Xu, Ben Caffee, Xin Gao, Yingqing Guo, Ligong Han, Guowei He, Yiyan Hu, Mingjia Huo, Jeff Lai, Xuezhi Liang, Tingting Liao, William Lin, Zihan Liu, Kartik Patwari, Phu Pham, Mohammad Areeb Qazi, Junda Su, Prateksha Udhayanan, Dequan Yang, Tianle Yu, Yuheng Zha, Zhengzhong Liu, Eric P. Xing</div>
+<div class="meta-line">First: 2026-11-26T19:00:00.000Z · Latest: 2026-12-01T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.38268">Abs</a> · <a href="https://arxiv.org/pdf/2611.38268">PDF</a> · <a href="https://github.com/ifm-ai/PAN2">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://ifm.ai/pan/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Physical intelligence, the understanding of the physical world necessary for acting within it, requires a model grounded in an &quot;Aristotelian&quot; world of observable consequences, rather than only a &quot;Platonic&quot; world of abstract representations. Such a world model must simulate how actions change the world by reasoning about conceptual (e.g., what happens) and perceptual information (e.g., what it looks like) to produce predictions that can be checked against observations, letting an agent reason about the outcomes of its choices before acting. We build PAN 2, an open-source world model for these requirements, by combining a pretrained large language model (LLM), which predicts the next conceptual state as a structured, time-grounded description, with a latent diffusion model (LDM) we pretrain from scratch on large-scale visual data to predict the corresponding perceptual state, within a generative latent prediction (GLP) architecture. We examine six dimensions of physical intelligence (6D-PI) that faithful simulation requires, from physical consistency to viewpoint invariance, and the simulation of multi-step plans, checking every step. PAN 2 scores 84.5% on 6D-PI, exceeding or competitive with leading open-weight and proprietary baselines, and achieves the highest full-plan completion (34.0%, with 75.1% step completion). Full-plan completion follows a compounding curve that predicts rapid growth as per-step reliability improves. Both LLM-based conceptual and LDM-based perceptual reasoning prove essential: without either, full-plan completion drops to 0% and step completion collapses. PAN 2 also simulates conditions absent from its training data, enabling counterfactual reasoning, and supports agents that learn from simulated interaction. These findings point towards general-purpose world simulators that learn faithful, actionable physical reasoning from observed data and interaction.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Physical intelligence, the understanding of the physical world necessary for acting within it, requires a model grounded in an &quot;Aristotelian&quot; world of observable consequences, rather than only a &quot;Platonic&quot; world of abstract representations.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>DriveStreamBench: Evaluating User-Conditioned Watch-and-Notify in Streaming Driving Video</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Yi Wang, Xin Zhao, Tian Meng, Rui Dai, Chi Zhang, Cui Tang, Bingzheng Liu, Fucheng Wang, Haopeng Zhang, Ruidong Ding, Yang Li, Kaikui Liu, Xiangxiang Chu</div>
+<div class="meta-line">First: 2026-11-29T19:00:00.000Z · Latest: 2026-12-01T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.40972">Abs</a> · <a href="https://arxiv.org/pdf/2611.40972">PDF</a> · <a href="https://github.com/AMAP-ML/DriveStreamBench">Code1</a> · <a href="https://github.com/AMAP-ML/DriveStreamBench/releases">Code2</a> · <a href="https://huggingface.co/huggingface">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Vision-language models (VLMs) have made steady progress as in-vehicle driving assistants, yet existing evaluations largely remain offline, focusing on perception and short-term reasoning over pre-recorded driving scenes. A complementary capability is still underexplored: whether a model can continuously monitor a causal driving video stream and issue a calibrated alert when a user-specified condition is met. Existing driving benchmarks mainly assess reactive understanding, while recent streaming video benchmarks are developed largely outside the driving domain. To this end, we introduce DriveStreamBench, a driving and streaming video benchmark that organizes this capability spectrum into four cognitive levels constructed from a shared pool of driving events, to support level-wise capability profiling and gated evaluation. We evaluate various vision-language models along with DriveStream-SFT, a supervised reference baseline trained on the benchmark&#x27;s training split, under a unified streaming protocol. DriveStreamBench tests a basic but necessary capability, and all evaluated models fall short of it; current vision-language models are not yet ready for user-conditioned alerting in driving. Resources are available at https://github.com/AMAP-ML/DriveStreamBench and https://github.com/AMAP-ML/DriveStreamBench/releases.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Vision-language models (VLMs) have made steady progress as in-vehicle driving assistants, yet existing evaluations largely remain offline, focusing on perception and short-term reasoning over pre-recorded driving scenes.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>DMTP: A Better First Token for Block Drafting via MTP</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Yuhao Shen, Jianuo Huang, Yi Zhang, Yang Xu, Hao Yu, Xin Wang, Yucheng Li, Huiqiang Jiang, Xi Lin, Di Liu, Jun Zhang, Tianyu Liu, Bo Zheng, Dayiheng Liu, Jianwei Zhang, Cong Wang</div>
+<div class="meta-line">First: 2026-11-26T19:00:00.000Z · Latest: 2026-11-30T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.37561">Abs</a> · <a href="https://arxiv.org/pdf/2611.37561">PDF</a> · <a href="https://github.com/Sylvan820/sglang-dmtp">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://sylvan820.github.io/D-MTP/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Speculative decoding accelerates Large Language Model (LLM) inference by verifying lightweight draft proposals in parallel. Parallel block drafters such as DFlash generate multiple candidates in a single pass, yet strict left-to-right verification discards the entire block whenever the first candidate is rejected. Conversely, native Multi-Token Prediction (MTP) modules trained alongside the target model offer strong first-token accuracy and out-of-distribution generalization, but incur serial latency when extended across multiple steps. To address these limitations, we introduce DMTP, a cooperative speculative decoding framework where native MTP initiates each block and DFlash generates the remaining continuation in parallel. Specifically, MTP proposes the first token and injects its hidden state into DFlash via a lightweight residual on that token&#x27;s embedding to leverage extra predictive information from MTP. Conditioning parallel drafting on a concrete first token both inherits MTP&#x27;s first-token accuracy and shifts the remaining block one step forward, making subsequent tokens easier to predict. Across short- and long-context benchmarks on Qwen3.6-27B, Qwen3.6-35B-A3B, and Qwen3.8-Next-120B, DMTP consistently outperforms DFlash and DFlash2 while surpassing Native MTP on nearly all workloads. It improves accepted length by up to 35.64\% over DFlash2 on long-context workloads and boosts workload-serving throughput over DFlash by 17.10\%--23.75\%. Moreover, DMTP is orthogonal to existing MTP and DFlash optimizations, with further gains from checkpoint adaptation and joint fine-tuning.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Speculative decoding accelerates Large Language Model (LLM) inference by verifying lightweight draft proposals in parallel.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>Skill-Venus: Towards Agent-Oriented Skill Search</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Venus Team, Sunhao Dai, Changle Qu, Minghao Tang, Xiaofeng Wu, Jingwen Chen, Shiyu Ni, Qiao Tong, Guoqing Wang, Changshuo Zhang, Keping Bi, Changhua Meng, Weiqiang Wang</div>
+<div class="meta-line">First: 2026-11-26T19:00:00.000Z · Latest: 2026-12-01T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.38132">Abs</a> · <a href="https://arxiv.org/pdf/2611.38132">PDF</a> · <a href="https://github.com/inclusionAI/Skill-Venus">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://huggingface.co/collections/inclusionAI/skill-venus">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">As large language model (LLM) agents increasingly rely on external skills to solve complex tasks, effectively retrieving useful skills from large repositories has become essential. However, existing skill search methods primarily rely on the initial user request, overlooking the evolving capability needs that arise as agents execute tasks. To address this limitation, we introduce Skill-Venus, an agent-oriented skill search framework that enables a new paradigm of on-demand skill acquisition through a skill-search meta-skill. Agents use the meta-skill to autonomously formulate queries for the current step, inspect candidate skills, load suitable ones, and search again as new needs arise. Training a skill search model for this paradigm requires data that capture both what agents search for during execution and which skills help them make progress. To obtain these data, we develop a skill-grounded synthesis pipeline that produces nearly 100K executable tasks and collect trajectories from agents performing them. From these trajectories, we extract search queries and derive supervision based on skill relevance, adoption, and utility to train our skill searcher with a masked contrastive objective. We further construct complementary benchmarks for offline skill search and end-to-end task execution. Extensive experiments demonstrate that Skill-Venus improves skill search performance over corresponding base models. Notably, across three agent models, Skill-Venus improves average end-to-end task scores by 6.3% while reducing skill search calls by 26.4%, demonstrating the value of skill search aligned with agents&#x27; evolving capability needs.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">As large language model (LLM) agents increasingly rely on external skills to solve complex tasks, effectively retrieving useful skills from large repositories has become essential.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>EmbodiedExploreGym: Completing Embodied Tasks through Exploration, Interaction, and Memory</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Yiyan Ji, Ziteng Feng, Jiayi Tian, Qianqian Xie, wang jingbo, Jiaming Wang, Hang Zhang, Fei Wang, Yuting Xu, Tianlin Zhang, Xu Hu, Xiuxian Li, Wei Zhang, Mingyang Yin, Jia Lu, Junran Peng, Zhaoxiang Zhang, Mu Xu, Jiaheng Liu</div>
+<div class="meta-line">First: 2026-11-25T19:00:00.000Z · Latest: 2026-12-01T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.36464">Abs</a> · <a href="https://arxiv.org/pdf/2611.36464">PDF</a> · <a href="https://github.com/NJU-LINK/EmbodiedExploreGym">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://nju-link.github.io/EmbodiedExploreGym.github.io/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Multimodal large language models (MLLMs) increasingly serve as embodied brains that plan tasks and invoke tools over extended interactions. Evaluating this role calls for diverse tasks that connect exploration, information acquisition, and subsequent decisions through a common execution interface. We introduce EmbodiedExploreGym, a configurable 3D interactive environment built on UnrealZoo for constructing and evaluating embodied tasks. The Gym provides first-person observations and a unified tool interface that handles spatial computation and path execution, so evaluation can focus on task planning. Within this environment, we construct EmbodiedExploreBench, comprising 307 validated tasks covering 12 task types in 11 indoor and outdoor scenes. Evaluation of 12 MLLMs on this benchmark measures sustained task execution, with the strongest model, Gemini-4-Argon, completing 67.43% of tasks. Long-term memory distinguishes model performance, and the rankings by subtask completion and overall task success reveal the importance of coordinating execution across task stages. These findings identify priorities for developing embodied agents powered by MLLMs that can reliably plan and complete these tasks.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Multimodal large language models (MLLMs) increasingly serve as embodied brains that plan tasks and invoke tools over extended interactions.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>FrontierVideo: Benchmarking Coding Agents for Professional Video Production</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: FrontierVideo Bench Team</div>
+<div class="meta-line">First: 2026-11-28T19:00:00.000Z · Latest: 2026-12-01T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.39988">Abs</a> · <a href="https://arxiv.org/pdf/2611.39988">PDF</a> · <a href="https://github.com/FrontierVideo/FrontierVideo">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://frontiervideo.github.io/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Coding agents are extending digital artifact creation from documents and websites to video. Professional video production requires precise control over appearance, layout, timing and motion, yet existing benchmarks struggle to verify these fine-grained requirements reliably. We introduceFrontierVideo, a benchmark of 100 tasks across five production categories, with 20 in each. Each task requires an editable source project and the video it renders, and FrontierVideo grounds its evaluation in the objects that the task specifies. The Reconstruction track covers Visual Recreation, Footage Editing, Motion Fusion and 3D Camerawork. FrontierVideo executes each submitted project and uses a public object contract to verify object-level properties against a reference. The Creationtrack comprises Script Realization tasks, in which a vision-language model (VLM) judge answers screenplay-derived questions about the objects in each shot while design choices remain open. A five-stage pipeline authors each task, fixes its scoring plan before any agent is evaluated and validates it with controls. We evaluate seven agent systems powered by frontier models, each given six hours per task. The strongest system reaches 60.9/100 overall, and none exceeds 26.4 on Motion Fusion. Object-level scores show where systems lose credit, from missing targets in Footage Editing and Motion Fusion to camera framing in 3D Camerawork, and the two tracks rank systems differently.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Coding agents are extending digital artifact creation from documents and websites to video.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>AnyStitch: Generative Large Parallax Image Stitching</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Zixuan Chen, Lingen Li, Junhao Zhuang, Ruikang Li, Tianfan Xue</div>
+<div class="meta-line">Venue: SIGGRAPH Asia 2026</div>
+<div class="meta-line">First: 2026-11-26T19:00:00.000Z · Latest: 2026-11-30T00:00:00.000Z</div>
+<div class="meta-line">Comments: Accepted by ACM Transactions on Graphics (TOG), SIGGRAPH Asia 2026 Journal Track. Project page: https://cecret3350.github.io/AnyStitch/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.37898">Abs</a> · <a href="https://arxiv.org/pdf/2611.37898">PDF</a> · <a href="https://github.com/cecret3350/AnyStitch">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://cecret3350.github.io/AnyStitch/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Wide field-of-view panorama stitching is important for computational photography and immersive visual applications, but often faces some challenges like severe geometric disparities. The typical &quot;warp-and-blend&quot; stitching technique only works with limited parallax and fails on large-parallax scenes, due to its inherent restriction to 2D geometric transformations that cannot resolve underlying 3D structures. To break this limitation, we present AnyStitch, a generative framework that can merge multiple reference images with large parallax into a seamless panorama. Unlike previous methods, we formulate the stitching problem as a reference-based image generation process, which naturally avoids stitching artifacts. Specifically, we propose a Hierarchical Projected Rotary Positional Encoding (HPRoPE) based on a 3D feed-forward model to establish accurate geometric relationships between the inputs and the panoramic canvas while preserving fidelity. Given that the resolution of the generated image varies with the number of inputs, we design a spatial autoregressive generation strategy to generate visually coherent panoramas at flexible resolutions. Finally, to enable the supervised fine-tuning of the proposed model, we construct a paired dataset utilizing 3D Gaussian Splatting (3DGS) scenes. Experiments demonstrate that AnyStitch can seamlessly stitch a variable number of inputs (like 22 views in teaser) with large camera motion, support flexible control of target view and projection type, and handle simple dynamic scenes. Project page: https://cecret3350.github.io/AnyStitch/.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Wide field-of-view panorama stitching is important for computational photography and immersive visual applications, but often faces some challenges like severe geometric disparities.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Sohee Yang, Selcuk Gun, Nora Kassner, Rafael Mosquera-Gómez, Minsuk Chang, Yennie Jun, Yuan Shangguan, Julie Liu, Idan Heimlich Shtacher, Michele Bevilacqua, Yang Song, Abhijit Rao, Sun Jae Lee, Eric Zhu, Chenmei Li, Palak Jain, Abhirut Gupta, Jifan Zhu, Shashi Narayan, Stephan Lee, Prateek Kolhar, Anirudha Rayasam, Xiaowei Li, Kurt Bollacker, Peter Mattson, Mor Geva, Max Bartolo, Sebastian Riedel</div>
+<div class="meta-line">First: 2026-11-26T19:00:00.000Z · Latest: 2026-11-30T00:00:00.000Z</div>
+<div class="meta-line">Comments: Project page: https://multiverse-benchmark.com</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.37957">Abs</a> · <a href="https://arxiv.org/pdf/2611.37957">PDF</a> · <a href="https://github.com/google-deepmind/MultiVerse">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://multiverse-benchmark.com/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">As agents improve, users delegate increasingly complex tasks involving sequences of tool calls across multiple services. These requests are often incomplete or constrained, requiring agents to ask for clarification or follow instructions that change how they ordinarily use tools and communicate. Moreover, users often make requests through end-user harnesses, such as Hermes and OpenClaw, which change how models act. Therefore, a tool-use benchmark for such tasks must use realistic service interfaces, support multi-turn user interaction, assess instruction-based behavioral steering, and compare models across harnesses. Trustworthy evaluation also requires distinguishing agent failures from errors introduced by the infrastructure, harness integrations, user simulators, or verifiers. We present MultiVerse, a benchmark for cross-service delegation that simulates 35 real-world services with 809 tools in a self-contained sandbox. Its tasks include behavioral instructions and multi-turn settings that test whether agents seek missing information from a reticent user simulator. We compare nine proprietary and three open-weight models on the same tasks under one bare harness (a simple loop) and four end-user harnesses. The strongest model-harness pair achieves a mean success rate of 70.0%, compared with 52.4% with an open-weight model. Instruction-following weaknesses differ across constraints and models. Agents struggle to obtain user-held information: in the multi-turn setting, 29.5% of attempts end without the agent consulting the user for information needed to solve the task. No harness is consistently best. On average, end-user harnesses perform nearly identically to the bare harness, despite large gains and losses for particular model-harness-setting combinations. MultiVerse enables the community to reliably test agent improvements in the various aspects that matter in real-world tool use.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">As agents improve, users delegate increasingly complex tasks involving sequences of tool calls across multiple services.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>REE: A Scientific Research Entrance Exam for AI Agents</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Zeqi Zhou, Minghao Liu, Jiarui Liu, Qingcheng Zeng, Rui Yang, Tianyu Liu, Zetao Yang, Wenqiang Zu, Enduo Zhao, Heng-Jui Chang, Lun-Hsin Kuo, Meng-Fu Chen, Haokai Zhao, Weijia Zhang, Jen-Tse Huang, Stephen Huang, Eli Cheung, Zhijing Jin, Mona Diab, Weihao Xuan</div>
+<div class="meta-line">First: 2026-11-24T19:00:00.000Z · Latest: 2026-11-30T00:00:00.000Z</div>
+<div class="meta-line">Comments: 22 pages, 8 figures, 7 tables. Data: https://huggingface.co/datasets/Tokenwave-AI/REE</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.34646">Abs</a> · <a href="https://arxiv.org/pdf/2611.34646">PDF</a> · <a href="https://github.com/TokenWave-AI/REE">Code1</a> · <a href="https://huggingface.co/datasets/Tokenwave-AI/REE">Code2</a> · <a href="https://huggingface.co/huggingface">Code3</a> · <a href="https://tokenwave-ai.github.io/REE/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Autonomous research agents are emerging as a promising approach to scientific problem-solving across disciplines, owing to their growing ability to improve a solution through repeated experiments. Evaluating this ability requires benchmarks that pose open-ended research problems and measure improvements over established scientific methods. We introduce REE (Research Entrance Exam), a benchmark that tests AI agents on scientific research. It consists of 100 open-ended research problems spanning five broad scientific areas and 23 domains. To ensure high quality, every problem is drawn from active research in its field and individually reviewed by domain experts. Each problem is posed as a task of iterative improvement: an agent has up to 12 hours to improve a working starter solution, and REE scores the result on a common scale against an established expert solution evaluated under comparable conditions. By this measure, two of the four frontier agents we evaluate, Claude Opus 5.5 and GPT-6.1 Sol, outperform the expert solutions on 86% and 81% of problems, across all five scientific areas. Their runs also show how they do so: both agents surpass the expert solutions within the first two hours on average, and their best solutions mostly tailor or combine established methods of the field. REE thus provides a unified framework for evaluating autonomous scientific research, capturing both improvements over established methods and the research processes behind them.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Autonomous research agents are emerging as a promising approach to scientific problem-solving across disciplines, owing to their growing ability to improve a solution through repeated experiments.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>Semantic Forcing: Unfolding Semantic Evolution for Streaming Interactive Video Generation</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Xu He, Runqi Wang, Hejia Chen, Jiaming Zhang, Haoxian Zhang, Songlin Tang, Changyuan Zheng, Yifan Xu, Minghong Cai, Liyang Chen, Yiran Qiao, Pengfei Wan, Zhiyong Wu</div>
+<div class="meta-line">First: 2026-11-29T19:00:00.000Z · Latest: 2026-12-01T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.41909">Abs</a> · <a href="https://arxiv.org/pdf/2611.41909">PDF</a> · <a href="https://github.com/KlingAIResearch/Semantic-Forcing">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://hjrphoebus.github.io/Semantic-Forcing/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Streaming interactive video generation enables users to dynamically guide evolving video narratives through successive text instructions. However, existing causal video diffusion models often struggle with implausible cross-event transitions and repetitive within-event behaviors, lacking explicit semantic reasoning and long-horizon planning. We introduce Semantic Forcing, a streaming framework that integrates high-level semantic evolution modeling into causal video synthesis. An autoregressive language model planner continuously predicts spatiotemporally aligned visual semantic tokens, with context-aware chain-of-thought reasoning to bridge incoming instructions with evolving visual context. In parallel, a causal diffusion transformer renderer synthesizes video chunks from streaming semantics, leveraging semantic-guided memory retrieval for long-range consistency. To support training, we construct EventVid, an event-centric dataset comprising 2.5M single-event and 245K multi-event videos with fine-grained annotations. Experiments demonstrate superior semantic coherence, instruction following, and visual quality over existing streaming approaches.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Streaming interactive video generation enables users to dynamically guide evolving video narratives through successive text instructions.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>GUI-JEV: Grounded Action Selection for Fast GUI Automation</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Shuai Dong, Ziyue Wang, Ji Zhao, Yongfu Zhu, Wenzheng Chang, Caoyuan Ma, Haiyuan Wan, Taiqiang Wu, Xuehui Wang, Kanghui Tian, Xiangnan Wu, Congcong Wang, Kaiwen Tuo, Hongrui Wu, Siyuan Wang, Wenqi Shao, Zhongyu Wei, Jiaqi Wang</div>
+<div class="meta-line">First: 2026-11-25T19:00:00.000Z · Latest: 2026-11-30T00:00:00.000Z</div>
+<div class="meta-line">Comments: 23 pages, 13 figures</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.35786">Abs</a> · <a href="https://arxiv.org/pdf/2611.35786">PDF</a> · <a href="https://github.com/XD111ds/GUI-JEV-REPO">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Everyday type-free workflows, such as organizing files and adjusting settings, require interface understanding, progress tracking, and constraint-aware decisions. Strong GUI agents often rely on explicit reasoning for these decisions, adding decoding latency at each interaction. Yet type-free GUI execution uses fixed operation types and structured parameters. GUI-JEV turns this structured interface into single-pass grounded control, predicting executable action blocks without generating explicit reasoning traces. A shared visual pointer with within-patch offset refinement grounds targets directly in screenshots, while specialized heads predict operations and finite parameters. A replay-verified data flywheel provides demonstrations validated by native task evaluation and exact replay on fresh desktops. We further introduce OSWorld-JEV, a 129-task benchmark evaluating grounded action selection and constraint-aware execution across six categories of everyday type-free workflows. With a 35B-total, 3B-active backbone, GUI-JEV leads the evaluated models on ScreenSpot-v2 and ScreenSpot-Pro at 97.72 and 79.95. On OSWorld-JEV, it reaches 48.84 at 1.65\,s per step, exceeding Qwen-CUA by 5.44 points with a 4.30times relative speedup. Composed with an on-demand writer, the same policy reaches 62.33 on OSWorld-Verified.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Everyday type-free workflows, such as organizing files and adjusting settings, require interface understanding, progress tracking, and constraint-aware decisions.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt?</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Pengfei Zhou, Yixing Ma, Weidong Tang, Hexin Wang, Shuo Liang, Yi Zhang, Ruizhi Qiu, Meng Luo, Yanlin Li, Hongzhan Lin, Bowen Li, Jiancheng Pan, Zhongjie Lao, Qinglong Cao, Zhengfeiyang Zhang, Haoyuan Chen, Bin Xu, Yingxuan Ren, Xiaoda Yang, Yuhui Xie, Jianye Pang, Siyao Wang, Chongbin Yu, Siyuan Ma, Jiachen Luo, Jiaqi Lang, Run Liu, Longtao Wu, Shusheng Li, Zeyu Yan, Da Peng, Xiao Cui, Zhaokai Wang, Mingyang Wang, Suhan Duan, Anqi Li, Jiangming Wang, Yixu Huang, Lekang Jiang, Yaxi Qu, Wentong Zhao, Chunlin Liu, Mo Zhang, Shengrui Han, Xinfeng Yang, Ruilin Tang, Zhenglin Wan, Yeying Jin, Kaipeng Zhang, Wangbo Zhao, Yang You</div>
+<div class="meta-line">First: 2026-11-27T19:00:00.000Z · Latest: 2026-12-01T00:00:00.000Z</div>
+<div class="meta-line">Comments: 27 pages. Project page: https://bench.cardinal-agi.com/aaaworld</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.38800">Abs</a> · <a href="https://arxiv.org/pdf/2611.38800">PDF</a> · <a href="https://github.com/InfRec-Cardinal/AAAWorld">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://bench.cardinal-agi.com/aaaworld">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">As Large Language Models (LLMs) advance in programming, complex game generation has emerged as a challenging testbed for spatial reasoning capability. However, evaluating generated games beyond runnability remains difficult: existing benchmarks rely mainly on programmatic checks or LLM-as-judges, overlooking the open-ended, subjective nature of player experience. We introduce AAAWorld, a human-grounded benchmark of 1,001 games across 15 primary and 42 secondary genres. Our play-before-judge protocol pairs synchronized gameplay recordings and inputs with human ratings to measure Reference Attainment (RA), the percentage of quality achieved relative to the reference game. We propose an Efficient Elimination Evaluation (EEE) mechanism to facilitate game generation evaluation across Easy, Medium, and Hard tasks, plus a 15-task challenge comparing five harnesses and four-round feedback strategies. In the main study, certified annotators contributed 11,794 qualified evaluations over 979 playable versions across eight models and five harnesses. GPT-6 Astra achieves the highest RA in all three OpenCode tiers and outperforms Opus 5.5 on Easy and Medium despite lower Auto checklist scores. Multi-round analysis shows player feedback outperforms Reward-driven Self-Improvement (RSI) guided by Auto reports across both playability bottlenecks and overall experience. Our trained Game Reviewer Agent (GRA) produces scores closer to human judgments than those of the frozen baselines, with DEV/TEST mean absolute errors of 6.92/7.45 when scoring shared human replays (GRA-35B) and 7.58/7.85 when playing and scoring its own trajectories (GRA-GRPO-9B).</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">As Large Language Models (LLMs) advance in programming, complex game generation has emerged as a challenging testbed for spatial reasoning capability.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>LiT: Towards Efficient Training for Continual Learning Intelligence</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Jingdi Lei, Di Zhang, Zhanqiu Zhang, Yiwen Guo, Soujanya Poria</div>
+<div class="meta-line">First: 2026-11-29T19:00:00.000Z · Latest: 2026-12-01T00:00:00.000Z</div>
+<div class="meta-line">Comments: 22 pages, 13 figures</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.41224">Abs</a> · <a href="https://arxiv.org/pdf/2611.41224">PDF</a> · <a href="https://github.com/declare-lab/LiT">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">As large language models increasingly serve as personal agents, they must adapt to diverse user needs and evolving environments. Continual learning seeks to enable this adaptation by allowing models to progressively acquire new knowledge and capabilities while retaining what they have previously learned. The computational cost of continual adaptation has motivated the widespread adoption of parameter-efficient training methods such as low-rank adaptation (LoRA). However, sequentially updating a shared LoRA adapter can lead to interference between tasks and catastrophic forgetting, while maintaining task-specific adapters complicates the integration of acquired knowledge into a unified model. This raises a natural question: can parameter-efficient training be achieved by directly updating a small subset of the model&#x27;s existing weights, without relying on low-rank parameterization? Surprisingly, we find that this is indeed possible. We introduce LiT, a simple yet effective training method that directly optimizes a uniformly random subset of model weight coordinates without imposing low-rank constraints. Under matched trainable parameter budgets, LiT outperforms LoRA in both continual learning and reinforcement learning settings. On TRACE, LiT outperforms LoRA by up to 18.95 points in sequential learning, while reducing performance degradation relative to single-task training by up to 58.2% when merging independently trained updates. Across both settings, LiT also incurs substantially less degradation to general capabilities and safety alignment. In reinforcement learning, LiT outperforms both LoRA and full fine-tuning across all six evaluated settings. These results demonstrate that LiT provides a more effective alternative to LoRA for the efficient training of continual learning.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">As large language models increasingly serve as personal agents, they must adapt to diverse user needs and evolving environments.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>More Informed Teachers, Less Reliable Supervision: An Empirical Analysis of Privileged On-Policy Distillation for Retrieval-Augmented Generation</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Shaoping Huang, Chenhui Hu, Zhuoran Jin, Jiachun Li, Chenhao Yuan, Tianyi Men, Shizhu He, Jun Zhao</div>
+<div class="meta-line">First: 2026-11-26T19:00:00.000Z · Latest: 2026-11-30T00:00:00.000Z</div>
+<div class="meta-line">Comments: 22 pages, 13 figures, 10 tables</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.36826">Abs</a> · <a href="https://arxiv.org/pdf/2611.36826">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">On-policy distillation (OPD) trains a student by asking a teacher to score the student&#x27;s own generated response. Privileged OPD additionally gives the teacher gold answers or supporting evidence, with the natural expectation that more information yields better supervision. Unlike supervised fine-tuning, however, OPD updates the student&#x27;s sampled tokens rather than the teacher&#x27;s answer. We uncover a counterintuitive phenomenon: a more informed teacher can produce less useful OPD supervision. Across three complete development sets and three seeds, adding gold evidence does not reliably improve OPD; on HotpotQA, it reduces F1 by 2.05 under otherwise matched conditions. We explain this reversal through reachability, projection, and compatibility. The more informed teacher selects correct responses more often yet can assign incompatible credit to their answer tokens. Matching the answer sequence scored by OPD and supervised fine-tuning contracts 93.8--99.3% of their layer-wise gradient-coherence gap across four datasets. Matched interventions show that reward rescaling alone is insufficient. Answer-space projection and answer-aware selection help only when they target the active bottleneck. Overall, the supervised sequence links teacher knowledge to student learning and determines whether privilege yields useful OPD updates.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">On-policy distillation (OPD) trains a student by asking a teacher to score the student&#x27;s own generated response.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>Verifying Visual Claims Step by Step for On-Policy Distillation</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Peizhen Li, Zehong Cao, Yugu Li, Jianglin Qiao, Siyi Hu, Xiao-Ming Wu, Yang Zhang</div>
+<div class="meta-line">First: 2026-11-24T19:00:00.000Z · Latest: 2026-11-30T00:00:00.000Z</div>
+<div class="meta-line">Comments: Project page: https://lipzh5.github.io/VV-OPD/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.35321">Abs</a> · <a href="https://arxiv.org/pdf/2611.35321">PDF</a> · <a href="https://github.com/lipzh5/VV-OPD">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://lipzh5.github.io/VV-OPD/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">On-policy distillation (OPD) for vision-language reasoning can transfer a teacher&#x27;s visual errors to the student. When the teacher misidentifies an object attribute, misinterprets a spatial relation, or misreads a scene, the resulting erroneous claims can become supervision targets for the student&#x27;s intermediate reasoning steps. Existing vision-based OPD methods reweight or redirect the distillation signal toward image content, leaving individual visual claims in the teacher&#x27;s reasoning unverified. We propose Visual Verification for On-Policy Distillation (VV-OPD), which checks whether the image supports the visual claims made at each step of the teacher&#x27;s reasoning. VV-OPD uses the verification results to construct contrastive pairs that train the student policy to favor reasoning steps grounded in visual evidence. Across eight benchmarks, VV-OPD improves over OPD by 6.86 points on mathematical reasoning and 4.37 points on general multimodal reasoning, while reducing step-level visual evidence errors by 3.34 and 2.34 points, respectively. Our findings suggest that step-level visual verification can make distillation more reliable by reducing the propagation of teacher errors while improving the student&#x27;s final-answer accuracy.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">On-policy distillation (OPD) for vision-language reasoning can transfer a teacher&#x27;s visual errors to the student.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>IrisMix: Compositional Makeup Transfer and Editing with Layered Diffusion</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Chia-Ming Lee, Ming-Ching Chang, Xin Li, Hong-Han Shuai, Yu-Lun Liu, Chih-Chung Hsu</div>
+<div class="meta-line">First: 2026-11-25T19:00:00.000Z · Latest: 2026-12-01T00:00:00.000Z</div>
+<div class="meta-line">Comments: Project page: https://ming053l.github.io/IrisMix/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.35956">Abs</a> · <a href="https://arxiv.org/pdf/2611.35956">PDF</a> · <a href="https://github.com/ming053l/IrisMix">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://ming053l.github.io/IrisMix">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Makeup design involves combining references, refining individual parts, and revisiting earlier choices. Diffusion-based makeup transfer produces realistic results, but its flattened outputs keep no explicit makeup, so subsequent revisions may require another generation pass that can alter identity and accepted regions. We introduce IrisMix, which couples explicit makeup layers for editing with diffusion rendering for appearance adaptation. One diffusion transformer with dual LoRAs first decomposes each reference into a bare face and reusable color and coverage layers by triangulation matting. After layers from one or more references are aligned and composed on the source face that receives the makeup, the same transformer renders the composite, correcting compositing artifacts and adapting the appearance to facial geometry and scene illumination. Because occluders are layers too, glasses can be lifted off before transfer and restored afterwards. The rendered result is an editable layer over the source face, so color, strength and selected regions can be adjusted without resampling. When a change needs another render, IrisMix recomposes cached layers on the source face instead of editing previous outputs. To train the decomposer and renderer, we construct LayerBeauty, which pairs portraits with explicit compositing layers: bare-first synthesis gives independent bare targets for everyday makeup, and makeup-first synthesis keeps intricate artistic designs. The decomposer beats layered and non-layered methods; composing its layers alone preserves identity best on three transfer benchmarks, and rendering further improves design fidelity. IrisMix decomposes and renders a full look in under 4 s, and over repeated edits it drifts far less in never-edited regions, enabling interactive and personalized makeup design.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Makeup design involves combining references, refining individual parts, and revisiting earlier choices.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>Youtu-VL 2.0: Unlocking Native Multimodal Intelligence with Modality-Aware Capacity, Routing, and Memory</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Qinglong Zhang, Yun Liu, Yunjia Xi, Junru Lu, Lingfeng Qiao, Xinyi Dai, Qianwen Zhang, Haoyu Cao, Di Yin, Qiang Lin, Xing Sun, Yinghui Li, Jiarui Qin, Yinsong Liu, Deqiang Jiang, Yunhang Shen, Ke Li, Xin Li, Yongheng Zhang, Biao Liu, Daixian Liu, Ao Shen, Xianjie Liu, Qian Cao, Xueyan Wu, Guotao Liang, Yucheng Zhou, Hang Zheng, Renting Rui, Qingyao Li, Yanshu Li, Zhuoshi Pan, Yingqi Shi, Jiayi Kuang, Tianxiang Jiang, Yilin Long</div>
+<div class="meta-line">First: 2026-11-29T19:00:00.000Z · Latest: 2026-12-01T00:00:00.000Z</div>
+<div class="meta-line">Comments: 42 pages, 9 figures, 6 tables</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.40926">Abs</a> · <a href="https://arxiv.org/pdf/2611.40926">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We introduce Youtu-VL 2.0, a native multimodal Mixture-of-Experts architecture, and pre-train Youtu-VL2.0-32B-A4B-Base on this design. Visual features from a Qwen3-VL vision transformer enter a shared autoregressive decoder that interleaves KDA and gated DSA layers at a 3:1 ratio. The backbone pairs fixed-size recurrent states with sparsely attended, latent-compressed key-value caches, and four-stream Gated Residual connections regulate information flow across depth. To balance cross-modal fusion with modality-specific specialization, a single token-level modality label coordinates three mechanisms. Specifically, MMoE partitions always-active shared experts by modality while preserving a common routed pool, modality-aware Quantile Balancing regulates routed capacity using independent text and vision bias states without auxiliary losses, and text-selective Engram provides lexical N-gram memory while zeroing lookup residuals at visual positions. We train the model on 15.2T tokens using a multi-stage curriculum that enforces exact per-step vision-language sample quotas per data-parallel rank, scaling to a 256K context window with square-root sample-length reweighting and a warm-up transition to sparse DSA. A co-designed training stack fuses routing, shared-expert packing, and node-local memory lookups, complemented by continuous telemetry and event-triggered loss-spike attribution. Across standard text protocols, continuation-based multimodal benchmarks, and 256K long-context evaluations, Youtu-VL2.0-32B-A4B-Base achieves strong performance.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">We introduce Youtu-VL 2.0, a native multimodal Mixture-of-Experts architecture, and pre-train Youtu-VL2.0-32B-A4B-Base on this design.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>Bowerbird: Evolving and Internalizing Behavioral Strategies for Long-Horizon Visual Coding</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Hai-Long Sun, Chenglei Wang, Jingdong Chen, Han Peng</div>
+<div class="meta-line">First: 2026-11-26T19:00:00.000Z · Latest: 2026-12-01T00:00:00.000Z</div>
+<div class="meta-line">Comments: 28 pages, 7 figures, 15 tables. Project page: https://bowerbird-2026.github.io/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.37943">Abs</a> · <a href="https://arxiv.org/pdf/2611.37943">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://bowerbird-2026.github.io/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Multimodal agents can now develop websites from reference screenshots through long-horizon workflows of perception, coding, and verification. Existing methods typically train agents through supervised fine-tuning (SFT) on trajectories selected by final task outcomes, or reinforcement learning (RL) with trajectory-level rewards. However, even successful trajectories can contain redundant actions, regressions, or inadequate verification. Outcome-level supervision provides limited feedback on which intermediate steps to reinforce and which to correct. In this paper, we propose Bowerbird, a framework that combines step-level evaluation, feedback-guided strategy evolution, and strategy internalization. Specifically, step-level evaluation provides dense progress feedback by rewarding newly passed functional and visual checks, penalizing regressions, and accounting for turn and token costs. Using this feedback, strategy evolution develops a self-evolving behavioral playbook without updating model parameters, retaining only revisions that improve validation performance. Strategy internalization supplies the evolved playbook as privileged input during SFT, followed by RL with dense step rewards and no playbook. At inference, the agent requires no additional strategy guidance. Across challenging visual coding tasks, Bowerbird improves the overall score over outcome-based training by 18.8%, while reducing token usage and interaction turns by 31.8% and 32.2%, respectively. It also achieves state-of-the-art results among models below 500B parameters and even matches closed-source models.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Multimodal agents can now develop websites from reference screenshots through long-horizon workflows of perception, coding, and verification.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>Mining and Simulating Engineer Workflows for Agentic CAD Modeling</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Sunqi Fan, Runqi Yin, Lingshan Chen, Zhiguang Liu, Yongming Rao, Qunce Xu, Shi-Min Hu</div>
+<div class="meta-line">First: 2026-11-27T19:00:00.000Z · Latest: 2026-11-30T00:00:00.000Z</div>
+<div class="meta-line">Comments: Project page: https://workflowcad.github.io/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.38444">Abs</a> · <a href="https://arxiv.org/pdf/2611.38444">PDF</a> · <a href="https://github.com/workflowcad/Workflow-CAD">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://workflowcad.github.io/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Large Language Models (LLMs) are increasingly employed to automate CAD modeling, yet most Agentic CAD systems either generate intermediate modeling code like CadQuery or emit low-level API calls one by one. The former struggles to generate complex CAD models in a single pass, whereas the latter creates excessively long-horizon tasks in which errors accumulate. To overcome these limitations, we present Workflow-CAD, a closed-loop agentic CAD modeling system whose action space consists of engineer-level workflows extracted from massive feature trees and assembly relations. We also introduce Workflow-CAD-Bench, a holistic Agentic CAD Modeling benchmark spanning text-to-part generation, CAD reconstruction from three-view drawings, and generation of complex, physically plausible and kinematically valid assemblies. Experiments show that Workflow-CAD outperforms existing agentic CAD modeling systems by a large margin. Especially on motion-aware assembly, Workflow-CAD improves pass@1 over CADDesigner by 22 percentage points. Beyond comparing Agentic CAD Modeling systems, Workflow-CAD-Bench also evaluates the underlying LLMs&#x27; ability to use tools and perform autonomous spatial modeling. Code and benchmark data are released at https://github.com/workflowcad/Workflow-CAD</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Large Language Models (LLMs) are increasingly employed to automate CAD modeling, yet most Agentic CAD systems either generate intermediate modeling code like CadQuery or emit low-level API calls one by one.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>HABI-12K: A Synthetic Indoor World Dataset</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Sibo Wu, Xiaoqian Liang, Zidu Wang, Anpei Chen</div>
+<div class="meta-line">First: 2026-11-26T19:00:00.000Z · Latest: 2026-11-30T00:00:00.000Z</div>
+<div class="meta-line">Comments: Project Page: https://sibo2rr.github.io/HABI-12K</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.37118">Abs</a> · <a href="https://arxiv.org/pdf/2611.37118">PDF</a> · <a href="https://github.com/Inception3D/HABI-12K">Code1</a> · <a href="https://huggingface.co/datasets/Inception3D/HABI-12K">Code2</a> · <a href="https://huggingface.co/huggingface">Code3</a> · <a href="https://sibo2rr.github.io/HABI-12K/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We introduce HABI-12K, a large-scale synthetic dataset for scene-level 3D learning, comprising 12,081 indoor scenes across 15 major categories and 75 minor categories. The collection covers residential, commercial, and public spaces drawn from professionally authored interiors. To consolidate these environments, we convert scenes from heterogeneous sources, including 3ds Max and Unity, into a common Blender format, enabling consistent scene processing, rendering, and geometric annotation. An agent-in-the-loop pipeline supports scene-specific repairs, camera trajectory planning, and deterministic quality checks. Along continuous camera trajectories, we render 2.16 million path-traced panoramas paired with metric ray depth, world-space shading normals, and exact camera poses. Full-sphere observations allow perspective views with different orientations and fields of view to be sampled at the same camera positions without additional rendering, supporting flexible input configurations across tasks. We further introduce HABI-BENCH, which evaluates geometry models and view synthesis models on 117 test scenes, measuring camera estimation, depth prediction, and novel view synthesis across scene groups and input-view budgets. The dataset is available in https://huggingface.co/datasets/Inception3D/HABI-12K.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">We introduce HABI-12K, a large-scale synthetic dataset for scene-level 3D learning, comprising 12,081 indoor scenes across 15 major categories and 75 minor categories.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Stephen Chung, Wenyu Du</div>
+<div class="meta-line">First: 2026-11-26T19:00:00.000Z · Latest: 2026-11-30T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.37942">Abs</a> · <a href="https://arxiv.org/pdf/2611.37942">PDF</a> · <a href="https://github.com/dualverse-ai/pocketrl">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://dualverse-ai.github.io/pocketrl/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">It is now common to post-train large language models with reinforcement learning with verifiable rewards (RLVR), but its heavy memory use, and hence high cost, is an important bottleneck for RLVR research and a major expense in training frontier models. We introduce PocketRL, a low-cost, memory-efficient RLVR code base that trains a 7B model on a single RTX 5090 and a 27B model on only four, without CPU offloading. PocketRL combines two ideas. First, we project each layer&#x27;s gradient and optimizer state onto a small basis fitted to the layer&#x27;s input activations by a QR factorisation, which we call ActGRA, and show that such a basis retains far more of the gradient than the random projections used in prior work. Second, we propose training on 16-bit weights with half an extra byte per weight that carries the rounding error, which prevents small updates from being lost. The same 16-bit weights are used for inference, which saves further memory. Together, these methods reduce memory use for training a 7B model by 84%. This enables us to train a competitive 7B model in less than 8 hours on a single RTX 5090 for just $4.71, less than 9% of the cost of training comparable models. PocketRL also reduces the cost of a 27B training step by more than 77% compared with similar code bases. We open-source our PocketRL code base.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">It is now common to post-train large language models with reinforcement learning with verifiable rewards (RLVR), but its heavy memory use, and hence high cost, is an important bottleneck for RLVR research and a major expense in training frontier models.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>KVAE-3.0: Extending Tokenizers Capabilities with Latent Alignment</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Ivan Kirillov, Denis Parkhomenko, Andrey Shutkin, Kirill Chernyshev, David Chikovani, Kirill Malakhov, Azat Saginbaev, Alexander Ivanov, Ivan Mikheev, Egor Silvestrov, Valeria Kobenko, Ilya Vasiliev, Ilya Trushkin, Vladimir Chernyy, Konstantin Zakharov</div>
+<div class="meta-line">First: 2026-11-25T19:00:00.000Z · Latest: 2026-11-30T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.36545">Abs</a> · <a href="https://arxiv.org/pdf/2611.36545">PDF</a> · <a href="https://github.com/kandinskylab/kvae">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">State-of-the-art results in multimodal generation are achieved by Latent Diffusion Models (LDM), which rely on continuous representations of source media. Such representations should carry features of original data distribution, be compact enough for later computations and overall denoising predisposition (e.g. in flow matching approach). This report presents KVAE-3.0, set of tokenizers for audio/image/video domains with latent spaces possessing such properties, what is shown in series of experiments. Specifically, KVAE-Audio-Stereo is a 48 kHz VAE for general stereo audio at a 50 Hz latent rate, exceeding 70\% win-rate on generations quality comparison against leading opensource VAEs: Stable Audio 3 and LTX-2.5. An image model KVAE-2D-3.0 matches latent size of FLUX.2-VAE, obtains higher PSNR and SSIM on reconstruction, but also provide faster FID-convergence and even outperform the latter in side-by-side evaluation. KVAE-3D-3.0 compress frames spatially by factor of 32 and temporally by 4 and outperforms MiniMax-H3 over human preference tests on generations by visual and semantic quailty. Inference code and link to model weights are publically available at https://github.com/kandinskylab/kvae</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">State-of-the-art results in multimodal generation are achieved by Latent Diffusion Models (LDM), which rely on continuous representations of source media.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>EmbodiedBrain: 3D Visual Harness for Embodied Agents</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Xinze Du, Haokai Zhang, Chi Zhang, Yunze Zhang, Zichong Shi, Linhao Zhong, Kaijun Wang, Changtao Miao, Chenchen Jing, Yuhang Ding, Liyang Li, Muzhi Zhu, Zhiyue Zhao, Zongze Du, Hao Zhong, Yuling Xi, Hao Chen, Chunhua Shen</div>
+<div class="meta-line">First: 2026-11-28T19:00:00.000Z · Latest: 2026-12-01T00:00:00.000Z</div>
+<div class="meta-line">Comments: Project page: https://aim-uofa.github.io/EmbodiedBrain/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.39655">Abs</a> · <a href="https://arxiv.org/pdf/2611.39655">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://aim-uofa.github.io/EmbodiedBrain/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">What do embodied agents call for in a 3D visual harness? To unleash the capabilities of existing vision--language models (VLMs) for embodied decision-making, we present EmbodiedBrain, a 3D visual harness that combines a model-managed memory bank, a flexible joint action space and pluggable task interfaces. The memory bank retains task-relevant information, including progress records, object locations, visual evidence and scene knowledge, while stored locations are visualized on bird&#x27;s-eye views (BEV) alongside scene geometry and interaction history. Through joint action space, the model actively manages the memory bank and selects navigation targets by pointing in overhead view or BEV. Moreover, pluggable task interfaces then translate model actions into task-specific operations, adapting EmbodiedBrain to multiple embodied tasks. Experiments across vision-and-language navigation, object-goal navigation, lifelong tasks, embodied question answering and interaction tasks show competitive results without task-specific policy fine-tuning. Deployment on a Unitree G1 further validates EmbodiedBrain&#x27;s effectiveness on a real-world long-horizon task requiring planning and memory. Further analyses offer insights into the design principles underlying its effectiveness. Code will be released.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">What do embodied agents call for in a 3D visual harness?</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>EnRealWorld: 4D World Creation as Agentic Engineering</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Zihan Guo, Yuanyi Song, Yuan Yuan, Zicai Cui, Chenxi Zeng, Shuai Shao, Haoyuan Li, Qihang Cao, Zunnan Xu, Dongzhan Zhou, Ming Zhou, Jianghao Lin, Yang Li, Weinan Zhang</div>
+<div class="meta-line">First: 2026-11-25T19:00:00.000Z · Latest: 2026-11-30T00:00:00.000Z</div>
+<div class="meta-line">Comments: 25 pages, 14 figures, 7 tables, including supplementary material</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.36327">Abs</a> · <a href="https://arxiv.org/pdf/2611.36327">PDF</a> · <a href="https://github.com/ZihanGuo1024/EnRealWorld">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://zihanguo1024.github.io/EnRealWorld/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Interactive 4D worlds provide controllable environments for Physical AI, but visual realism and successful demonstration replay do not ensure reliable behavior under sustained interaction or external intervention. Creating executable worlds from heterogeneous inputs requires clarifying requirements, coordinating geometry and dynamics, and obtaining diagnostic feedback. We introduce EnRealWorld, which formalizes 4D world creation as agentic engineering. It is a sequential decision process that couples specification refinement, world construction, proactive investigation, and cross-task experience accumulation. The Manager maintains a testable, implementation-independent specification, and the Engineer builds and revises candidate worlds. The Researcher independently selects observations and interventions to uncover hidden failures. Cross-verification and deliberation guide revision and delivery, while construction tools, probe cases, and decision rules support subsequent tasks. We evaluate EnRealWorld on benchmark and open-ended world creation tasks and examine how experience transfers across tasks. Across models and tasks, EnRealWorld improves task completion, input fidelity, and physical responses to interventions, while accumulated experience transfers across tasks and agents, indicating its potential for scalable 4D world creation. The project page is available at https://zihanguo1024.github.io/EnRealWorld/.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Interactive 4D worlds provide controllable environments for Physical AI, but visual realism and successful demonstration replay do not ensure reliable behavior under sustained interaction or external intervention.</div>
+</details>
+</div></div>
+    <details style="margin-top:16px" class="detail"><summary>History</summary>
+      <div class="history-list"><a href="./20261201_1653.html">20261201_1653</a>
+<a href="./20261124_1214.html">20261124_1214</a>
+<a href="./20261117_1023.html">20261117_1023</a>
+<a href="./20261110_0956.html">20261110_0956</a>
+<a href="./20261103_0929.html">20261103_0929</a>
+<a href="./20261027_0705.html">20261027_0705</a>
+<a href="./20261020_0651.html">20261020_0651</a>
+<a href="./20261013_0911.html">20261013_0911</a>
+<a href="./20261006_0842.html">20261006_0842</a>
+<a href="./20260929_0747.html">20260929_0747</a>
+<a href="./20260922_0632.html">20260922_0632</a>
+<a href="./20260915_0623.html">20260915_0623</a>
+<a href="./20260908_0606.html">20260908_0606</a>
+<a href="./20260901_0718.html">20260901_0718</a>
+<a href="./20260825_0341.html">20260825_0341</a>
+<a href="./20260818_0340.html">20260818_0340</a>
+<a href="./20260811_0405.html">20260811_0405</a>
+<a href="./20260804_0437.html">20260804_0437</a>
+<a href="./20260728_0434.html">20260728_0434</a>
+<a href="./20260721_0433.html">20260721_0433</a></div>
+    </details>
+    <div class="footer">Generated by arxiv-tracker</div>
+  </div>
+</body></html>
