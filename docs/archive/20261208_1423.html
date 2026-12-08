@@ -1,0 +1,518 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Tracker 论文速递</title><style>
+:root {
+  --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#667085; --border:#e5e7eb; --acc:#2563eb;
+}
+:root[data-theme="dark"] {
+  --bg:#0b0f17; --card:#111827; --text:#e5e7eb; --muted:#9ca3af; --border:#1f2937; --acc:#2563eb;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);
+  font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;line-height:1.6;}
+.container{max-width:900px;margin:0 auto;padding:18px;}
+.header{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:8px 0 16px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}
+.badge{font-size:12px;color:#111827;background:var(--acc);padding:2px 8px;border-radius:999px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.title{font-weight:700;margin:0 0 6px 0;font-size:18px}
+.meta-line{color:var(--muted);font-size:13px;margin:2px 0}
+.links a{color:var(--acc);text-decoration:none;margin-right:12px}
+.detail{margin-top:10px;background:rgba(2,6,23,.03);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+summary{cursor:pointer;color:var(--acc)}
+.mono{white-space:pre-wrap;background:rgba(2,6,23,.03);border:1px solid var(--border);padding:10px;border-radius:10px}
+.row{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width: 860px) {
+  .row-2{grid-template-columns:1fr 1fr}
+}
+.footer{color:var(--muted);font-size:13px;margin:20px 0 10px}
+.hr{height:1px;background:var(--border);margin:14px 0}
+.history-list a{display:block;color:var(--acc);text-decoration:none;margin:4px 0}
+.controls{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--border);background:var(--card);padding:6px 10px;border-radius:10px;cursor:pointer;color:var(--text)}
+.btn:hover{border-color:var(--acc)}
+</style>
+<script>
+(function() {
+  const root = document.documentElement;
+  function apply(t) {
+    if (t==='dark') root.setAttribute('data-theme','dark');
+    else if (t==='light') root.removeAttribute('data-theme');
+    else {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        root.setAttribute('data-theme','dark');
+      else root.removeAttribute('data-theme');
+    }
+  }
+  let t = localStorage.getItem('theme') || 'light';
+  if (!['light','dark','auto'].includes(t)) t='light';
+  apply(t);
+  window.__toggleTheme = function() {
+    let cur = localStorage.getItem('theme') || 'light';
+    if (cur==='light') cur='dark';
+    else if (cur==='dark') cur='auto';
+    else cur='light';
+    localStorage.setItem('theme', cur);
+    apply(cur);
+    const el=document.getElementById('theme-label');
+    if(el) el.textContent = cur.toUpperCase();
+  }
+  window.__expandAll = function(open) {
+    document.querySelectorAll('details').forEach(d => d.open = !!open);
+  }
+})();
+</script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Paper Tracker 论文速递</h1>
+      <div style="display:flex;gap:10px;align-items:center">
+        
+<div class="controls">
+  <button class="btn" onclick="__toggleTheme()">Theme: <span id="theme-label" style="margin-left:6px">AUTO</span></button>
+  <button class="btn" onclick="__expandAll(true)">Expand All</button>
+  <button class="btn" onclick="__expandAll(false)">Collapse All</button>
+</div>
+
+        <span class="badge">2026-12-08 14:23</span>
+      </div>
+    </div>
+    <div class="hr"></div>
+    <div>Snapshot: 20261208_1423</div>
+    <div class="row"><div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>What Transfers to Action: Linking VLM Capabilities to VLA Performance</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Pengyu Yan, Yichen Zhu, Kaixuan Wang, Zecong Tang, Shaojia Xing, Yechi Liu, Haoran Li, Lingyi Meng, Songkai Cheng, Tianjian Gao, Bolin Zhang, Ping Luo, Yu Zhang</div>
+<div class="meta-line">First: 2026-12-02T19:00:00.000Z · Latest: 2026-12-07T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.05699">Abs</a> · <a href="https://arxiv.org/pdf/2612.05699">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Robotic manipulation requires generalization across diverse tasks, objects, and scenes. To develop policies that generalize across these settings, researchers have sought to leverage world priors learned by vision-language models (VLMs) during pretraining, giving rise to the vision-language-action (VLA) paradigm. This raises two questions: Does stronger VLM performance correlate with better VLA performance? Do VLM capabilities persist through adaptation to influence action predictions? To answer these questions, we introduce VLM-VLA, a systematic study framework that connects VLM capabilities to downstream VLA performance. It comprises VLM-VLA-Bench, a benchmark for manipulation-relevant VLM capabilities, and VLM-VLA-Analysis, which combines correlation and intervention analyses. We evaluate VLMs&#x27; manipulation-relevant capabilities using our benchmark and train VLA policies with these models as backbones. We find that higher VLM scores can correspond to higher closed-loop success rates, suggesting that benchmark performance can help predict downstream VLA performance. To investigate the underlying mechanism, we use activation patching to show that counterfactual backbone features shift VLA action predictions toward their counterfactual counterparts. Moreover, a simple linear map from VLM channel locations associated with the selected capabilities partially predicts the locations of action-sensitive VLA channels. Together, our findings link VLM capabilities to downstream VLA performance and suggest that these capabilities persist through adaptation to shape action predictions.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Robotic manipulation requires generalization across diverse tasks, objects, and scenes.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>PAT: A Local Physical Agent That Teaches Its Own VLA</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Juyi Lin, Siyuan Ma, Yu Qi, Jingwu Luo, Xiaomeng Yang, Chence Yang, Sen Fang, Geng Yuan, Yanzhi Wang</div>
+<div class="meta-line">First: 2026-12-02T19:00:00.000Z · Latest: 2026-12-07T00:00:00.000Z</div>
+<div class="meta-line">Comments: 29 pages, 19 figures, 23 tables</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.04896">Abs</a> · <a href="https://arxiv.org/pdf/2612.04896">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://lukelin-web.github.io/pat-website/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Vision-language-action (VLA) models follow language commands across many scenes, yet struggle with vague or knowledge-intensive instructions, multi-step tasks and recovery. A vision-language orchestrator that hands a VLA one subgoal at a time can follow such instructions, but the VLA is trained without it, and naively fine-tuning the VLA often lowers overall system success. We present PAT, a local physical agent that trains its VLA inside this hierarchy. Specifically, executor self-bootstrapping teaches the VLA to carry out the orchestrator&#x27;s subgoals, and orchestrator distillation trains a local vision-language model to serve as the orchestrator so that the agent needs no cloud API. Across eight benchmarks in three simulators, PAT significantly outperforms the VLA alone by up to 21.5 pp. With the same distilled orchestrator, self-bootstrapping significantly lifts the agent over its frozen VLA by 8.0-13.1 pp on newly generated tasks, and by 7.8 pp without simulator success signals. A hierarchical agent can thus improve its VLA from its own successes without new expert demonstrations. Webiste: https://lukelin-web.github.io/pat-website/</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Vision-language-action (VLA) models follow language commands across many scenes, yet struggle with vague or knowledge-intensive instructions, multi-step tasks and recovery.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Jintao Zhang, Kai Jiang, Jintao Chen, Deyuan Liu, Yaole Wang, Xu Wang, Jungang Li, Zinan Guo, Qi Jia, Kunyan Dai, Xiaohang Wang, Yangshuai Liu, Haopeng Jin, Jingjiang Zhou, Zikun Dai, Zhanqiang Zhang, Huimei Wu, Shuyue Xiong, Baijun Song, Xuanyi Liu, Siyu Tao, Haoxu Wang, Ran Li, Dechuang Chen, Yuji Wang, Mang Ning, Chengyang Ye, Lei Zhao, Min Zhao, Hongzhou Zhu, Hengkai Tan, Zeyuan Wang, Chendong Xiang, Kaiwen Zheng, Zhijie Deng, Fan Bao, Jianfei Chen, Jun Zhu</div>
+<div class="meta-line">First: 2026-12-02T19:00:00.000Z · Latest: 2026-12-08T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.05429">Abs</a> · <a href="https://arxiv.org/pdf/2612.05429">PDF</a> · <a href="https://github.com/shengshu-ai/Vidu-S3">Code1</a> · <a href="https://huggingface.co/GensPI/Vidu-S3">Code2</a> · <a href="https://huggingface.co/huggingface">Code3</a> · <a href="https://github.com/shengshu-ai/Vidu-S3">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We present Vidu S3, a family of models for character interaction, video editing, and code-driven gaming. Each uses a large mixture-of-experts backbone and outputs 1080p video in real time on consumer GPUs. Vidu S3-Avatar generates character videos from speech, text instructions, and visual references. Users can ask characters to move, handle objects, or change clothes and backgrounds during a stream. Vidu S3-Editing edits incoming video streams, covering clothing changes, style transfer, background replacement, subject replacement, local editing, and visual effects. Vidu S3-Game turns game descriptions into playable worlds: agents write and update the game code, while a streaming video model renders low-fidelity RGB gameplay in a chosen visual style. All three models support synchronized left- and right-eye views for spatial interaction. Starting December 7, 2026, the model weights will be available on Hugging Face (https://huggingface.co/GensPI/Vidu-S3) and the code on GitHub (https://github.com/shengshu-ai/Vidu-S3).</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">We present Vidu S3, a family of models for character interaction, video editing, and code-driven gaming.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>Beyond Correspondence: Cross-View Robot State Geometric Similarity from VGGT-Ω</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Tsun-Yi Yang, Ishan Khatri, Michael Arthur Leopold Pearce, Jarrod Lewis Williams, Thomas J. Cashman</div>
+<div class="meta-line">First: 2026-12-01T19:00:00.000Z · Latest: 2026-12-04T00:00:00.000Z</div>
+<div class="meta-line">Comments: 10 pages, 6 figures, 4 tables</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.03699">Abs</a> · <a href="https://arxiv.org/pdf/2612.03699">PDF</a> · <a href="https://github.com/shamangary/lpegs">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://shamangary.github.io/lpegs/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">In robotic manipulation, task success often hinges on fine-grained geometric detail, which motivates a consistency measure that is invariant to viewpoint and imaging conditions yet sensitive to changes in scene configuration, object pose, and contact state. A straightforward strategy is to compute consistency from learned depth or dense correspondence maps. However, because these are aggregated over the whole image without isolating an object of interest, fine foreground detail is diluted and static backgrounds inflate the score.
+  We observe that pretrained VGGT-Ω features contain strong evidence of geometric consistency or the lack thereof, particularly for dynamic objects such as robots, allowing us to learn geometric-state similarity with only lightweight supervision. Thus we propose learned perceptual geometric-state similarity (LPEGS), a compact comparator that extracts salient information from frozen VGGT-Ω features. Controlled experiments on synthetic data characterize the sensitivity of LPEGS to physical changes with controlled viewpoint and lighting variation. LPEGS transfers zero-shot across robot recordings, camera viewpoints, and scene appearances, and generalizes beyond rigid object manipulation. These results show that pretrained geometric transformers encode features suited to geometric consistency, and that our lightweight, learned feature selector can successfully isolate them.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">In robotic manipulation, task success often hinges on fine-grained geometric detail, which motivates a consistency measure that is invariant to viewpoint and imaging conditions yet sensitive to changes in scene configuration, object pose, and contact state.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>Inverse VFX: Recovering Executable Effect Trees from Text and Video</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Dongge Yu, Yuran Wang, Bohan Zeng, Kaixin Zhu, Sheng Zhang, Yifan Yang, Zhou Liu, Daili Hua, Yifan Dai, Bozhou Li, Zihao Wu, Chengzhuo Tong, Kai Zeng, Ruichuan An, Xinlong Chen, Yang Shi, Yue Ding, Yiyan Ji, Heng Chang, Yuanxing Zhang, Wentao Zhang</div>
+<div class="meta-line">First: 2026-12-01T19:00:00.000Z · Latest: 2026-12-07T00:00:00.000Z</div>
+<div class="meta-line">Comments: 29 pages, 10 figures, 19 tables. Code: https://github.com/OpenDCAI/GameFactory-3A</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.03822">Abs</a> · <a href="https://arxiv.org/pdf/2612.03822">PDF</a> · <a href="https://github.com/OpenDCAI/GameFactory-3A">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Generative models now produce convincing 3D assets and 4D dynamics, yet the real-time visual effects (VFX) used throughout games and film remain challenging. Video generators output pixels that cannot be edited, and large language models (LLMs) that write engine code face a vast interface in which errors often pass silently. To make effect generation executable and learnable, we cast it as an inverse problem: given a text description and, optionally, frames sampled from a reference video, recover an effect tree, a closed-vocabulary program that a deterministic executor compiles into a native effect in Unreal Engine, Unity, or Godot. Because the tree is a supervised target, a render-in-the-loop data engine can recombine a small set of tutorial effects into a large corpus of paired trees, videos, and descriptions, on which we fine-tune an open LLM to write trees under a grammar constraint. We further introduce VFX-Bench, a benchmark that judges only the rendered video against per-prompt checklists, so that tree-writing models, coding agents, and retrieval are compared on the same footing. Every output of our model compiled and rendered in UE, and fine-tuning recovers several times more of the elements in held-out effects than the untuned backbone. Frontier agents that write effect trees match their own native agents or even exceed them, in about a quarter of the model time, and deliver every prompt, while our small model still trails such agents by a wide margin.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Generative models now produce convincing 3D assets and 4D dynamics, yet the real-time visual effects (VFX) used throughout games and film remain challenging.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Yingpeng Ma, Yifei Leng, Yixin Huang, Yurun Chen, Chiyu Song, Shudong Liu, Jianing Zhao, Pu Shi, Xinyi Yang, Yafu Li, Jianhao Yan, Yun Luo, Dehan Kong, Derek F. Wong</div>
+<div class="meta-line">First: 2026-12-01T19:00:00.000Z · Latest: 2026-12-07T00:00:00.000Z</div>
+<div class="meta-line">Comments: 45 pages, 16 figures, 12 tables</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.04464">Abs</a> · <a href="https://arxiv.org/pdf/2612.04464">PDF</a> · <a href="https://github.com/SecondAct-AI/ORGWorld">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://orgworld.2act.ai/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Can an agent carry out a full day of organizational work correctly without supervision? Such work requires an agent to infer obligations, reprioritize ongoing work as conditions change, and coordinate with colleagues under time constraints. Existing agent benchmarks provide limited evidence of whether agents can reliably fulfill organizational responsibilities under these combined demands. We introduce ORGWorld, a benchmark of 56 simulated company environments, each a full nine-hour workday built around nine business systems, a company handbook, and 15 simulated colleagues. Each workday combines routine operational responsibilities with a cross-department project whose subtasks only colleagues can complete, requiring agents to carry company procedures through dependent steps and maintain progress across responsibilities as new events arrive. We combine expert review and solvability checks with programmatic verification of business outcomes, prohibited actions, and temporal constraints. A workday is solved only when all required responsibilities are completed and no prohibited action occurs. Across 18 frontier models, Claude Fable 5.2 solves 69.6% of workdays and Gemini 4 Carbon solves 55.4%, while 13 models remain below 20%. These results reveal a substantial gap between current frontier agents and the reliability required to carry out organizational work autonomously.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Can an agent carry out a full day of organizational work correctly without supervision?</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>CodeV: Taming Video Generation via Agentic Coding</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Longbin Ji, Wenxue Li, Kaifei Wang, Yujia Zhang, Jiaqi Xu, Songlian Li, Xiaodi Li, Le Wang, Quande Liu, Xi Chen</div>
+<div class="meta-line">First: 2026-12-03T19:00:00.000Z · Latest: 2026-12-07T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.07890">Abs</a> · <a href="https://arxiv.org/pdf/2612.07890">PDF</a> · <a href="https://github.com/robingg1/CodeV">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://codev-project.github.io/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Recent advances in video generation are shifting the paradigm from coarse-grained synthesis toward fine-grained directorial control. However, existing models still struggle to satisfy complex, compositional constraints, particularly in achieving fine-grained intent alignment, accurate and expressive motion dynamics, and persistent scene--state consistency across shots and viewpoints. To address these challenges, we propose CodeV, a framework that couples code-driven spatiotemporal proxy generation with diffusion-based photorealistic video synthesis. To construct accurate proxies under intricate constraints, we develop Hierarchical Agent Orchestration for coordinated constraint interpretation, spatiotemporal planning, adaptive motion modeling, and code generation, together with Constraint-Aware Adaptive Refinement for execution-based verification and targeted iterative correction. We further introduce a Generalized Proxy Renderer that combines Cross-Granularity Proxy Training with proxy-prompt alignment, enabling precise spatiotemporal control and robust generalization across proxies of varying geometric complexity. Its versatility extends beyond agentic coding to broader 3D content creation and animation workflows. Furthermore, we introduce CodeVid-Bench, a comprehensive benchmark featuring intertwined action, camera, and scene-state constraints. Extensive experiments on CodeVid-Bench and a public benchmark demonstrate that CodeV substantially outperforms state-of-the-art open-source video generation models and achieves performance comparable to leading closed-source models in constraint satisfaction, motion quality, and scene-state consistency.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Recent advances in video generation are shifting the paradigm from coarse-grained synthesis toward fine-grained directorial control.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Shiyu Huang, Junjie He, Lianrui Fan, Qize Yu, Zetian Song, Wenxuan Song, Ieng Hou U, Peiyan Li, Yifan Xie, Jinkun Liu, Wen-Tse Chen, Huixuan Cheng, Ji Xie, Yue Chen, Yuran Wang, Kaixuan Wang, Hongming Chen, Jiadi You, Yiming Qin, Bowen Ping, Qiao Sun, Weijie Wang, Wenbo Zhang, Feng Chen, Akide Liu, Biao Wu, Haoxiao Wang, Chenyangguang Zhang, Feng Tian, Huichi Zhou, Yuxuan Huang, Lihui Niu, Jiangyou Zhu, Junjia Xu, Shuai Chen, Hanwu Liu, Jiaqi Zhang, Zeyu Zhang, Chang Liu, Zexi Li, Yifei Sun, Zizhe Xu, Jie Hu, Donny Y. Chen, Jiawang Bian, Chenjia Bai, Mengdi Xu, Yan Huang, Bin Fang, Yao Mu, Zhongyu Li, Xinhu Zheng, Haoang Li, Hongsheng Li, Jeff Schneider, Wenbo Ding, Ping Luo, Baoqiu Cui</div>
+<div class="meta-line">First: 2026-12-02T19:00:00.000Z · Latest: 2026-12-08T00:00:00.000Z</div>
+<div class="meta-line">Comments: 47 pages, 8 figures, 15 tables. Project lead: Shiyu Huang. Corresponding author: Baoqiu Cui. Project page: https://roban-ai.github.io/blog/levels-of-embodied-intelligence Companion repository: https://github.com/Roban-AI/levels-of-embodied-intelligence</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.05701">Abs</a> · <a href="https://arxiv.org/pdf/2612.05701">PDF</a> · <a href="https://github.com/Roban-AI/levels-of-embodied-intelligence">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://roban-ai.github.io/blog/levels-of-embodied-intelligence/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We introduce Levels of Embodied Intelligence (LoEI), a six-level framework that describes how deployed embodied systems acquire and retain capabilities. The levels range from programmed control to improvement of the learning process itself, with task breadth reported alongside learning autonomy. Operating experience can change policies, executable skills, or persistent memory. A retained skill can improve later behavior even when the underlying model weights stay fixed. Our evaluation protocol measures gains on tasks held out from practice across operating periods, using a matched control with the updated weights, skills, or memory held fixed to estimate the effect of the update. A reporting template traces each retained update to its source and records the human effort involved in practice, resets, and approval. We audited public evidence for 24 selected systems. The reports document different parts of the learning cycle, from months of experience collection to skill gains within individual sessions. No system in the sample had public evidence that met the full criteria for sustained autonomous improvement, mainly because physical runs were short or lacked matched controls. The roadmap proposes experiments to compare learning in service with further offline training, test retention of earlier skills through self-initiated learning cycles, and assess revised learning procedures on fresh learners facing unfamiliar tasks. The comparisons account for computation, robot time, and human assistance.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">We introduce Levels of Embodied Intelligence (LoEI), a six-level framework that describes how deployed embodied systems acquire and retain capabilities.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>Nanolize Code with Agents</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Yukang Chen, Weian Mao, Yi Ge, Tianhe Ren, Wei Huang, Bohan Zhang, Shuai Yang, Zhengqin Li, Shaoteng Liu, Zeming Li, Haotong Lin, Xihui Liu, Xiaojuan Qi, Song Han</div>
+<div class="meta-line">First: 2026-12-06T19:00:00.000Z · Latest: 2026-12-08T00:00:00.000Z</div>
+<div class="meta-line">Comments: Code is available at https://nvlabs.github.io/nanolize</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.10354">Abs</a> · <a href="https://arxiv.org/pdf/2612.10354">PDF</a> · <a href="https://github.com/NVlabs/nanolize">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://nvlabs.github.io/nanolize/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Modern open-source libraries accumulate years of optional features, compatibility layers and scattered abstractions, and agent-written code accelerates this growth. This bloat raises cognitive load, leading directly to higher token costs for coding agents to understand, modify and run code. Simply compressing line counts does not remove this structural clutter. We present nanolize, which rewrites software repositories across diverse domains and programming languages (preserving all features or a selected subset) into compact, behavior-preserving implementations that cut downstream token cost. nanolize separates rewriting from verification. An agent rewrites the repository from scratch using a behavioral specification of the original. Tests and baseline outputs on the original repository are strengthened and frozen as behavior checks before testing any new code, verifying that the rewrite preserves the selected behavior. Across nine open-source repositories, including Detectron2, a well-known, large-scale computer vision framework, nanolize reduces code size measured in tokens by 45.3% on average while passing all 715 frozen behavior checks. Across 14 additional repositories spanning seven languages (including C, C++, Rust and Go), code size falls by 58.8% on average, passing all 603 frozen checks. On separate downstream Detectron2 understanding tasks, agents use 36.5% fewer tokens with the rewrite than with the original.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Modern open-source libraries accumulate years of optional features, compatibility layers and scattered abstractions, and agent-written code accelerates this growth.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>The True Teacher Is Data: Matching Diffusion Rollouts to Data Distributions</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Zeyu Jiang, Lai Man Po, Yuying Hao, Xinlong Sun, Xuyuan Xu, Guoping Gong, Yexin Wang, Xi Chen</div>
+<div class="meta-line">First: 2026-12-02T19:00:00.000Z · Latest: 2026-12-07T00:00:00.000Z</div>
+<div class="meta-line">Comments: 24 pages, 20 figures, 8 tables. Project page: https://baojudezeze.github.io/DaRo/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.05783">Abs</a> · <a href="https://arxiv.org/pdf/2612.05783">PDF</a> · <a href="https://github.com/baojudezeze/DaRo">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://baojudezeze.github.io/DaRo/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Diffusion post-training typically relies on teacher scores or intermediate predictions, which are inaccessible for black-box generators and constrain the student to the teacher&#x27;s distribution. Direct fine-tuning supervises forward-noised data, leaving the model&#x27;s sampling states unsupervised. We propose Data-aligned Rollout Distribution Matching (DaRo), with supervision signals derived solely from target images. DaRo constructs a distribution corridor by matching rollout-state distributions at each step to those of target images noised to the same level. It measures energy distance between token feature distributions from a frozen visual encoder to encourage mode coverage. Each loss updates only the step that produced the corresponding state, avoiding backpropagation through the full rollout. Across Qwen-Image, Z-Image and HunyuanImage-3.0, DaRo consistently improves image quality over teacher-based and reward-based post-training baselines, shifts the output distribution toward the target data, and preserves substantially more sample diversity than existing few-step models. The code and project page are available at: https://baojudezeze.github.io/DaRo/</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Diffusion post-training typically relies on teacher scores or intermediate predictions, which are inaccessible for black-box generators and constrain the student to the teacher&#x27;s distribution.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Minhyuk Hwang, Joonghyuk Shin, Jaesik Park</div>
+<div class="meta-line">First: 2026-12-03T19:00:00.000Z · Latest: 2026-12-07T00:00:00.000Z</div>
+<div class="meta-line">Comments: 33 pages. Project page: https://sisyphm.com/pokeworld-page/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.07628">Abs</a> · <a href="https://arxiv.org/pdf/2612.07628">PDF</a> · <a href="https://github.com/SNU-VGILab/pokeworld">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://sisyphm.com/pokeworld-page/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Video world models show plausible generation following interactive inputs, yet their outcomes can disagree with distant history. To our knowledge, we are the first to study this gap over hours of play: in Pokémon Emerald, choices made minutes to hours earlier determine what appears on screen or whether a story event should occur. Lacking such a benchmark, we construct PokéLogic from gameplay annotated with program state, testing input effects, persistence and history-dependent events, including whether the model recalls the Pokémon chosen at the start (the partner) and starts story events consistent with past gameplay. Using this benchmark, we find that standard training fails on long-context game logic and propose PokéWorld, a three-stage training recipe: (1) pretraining on short clips, (2) stateful training and (3) paired rollout training. Stateful training carries the model&#x27;s state through whole playthroughs to train recall of past facts, and paired rollout training teaches their use in story events by letting it continue from its own frames after two histories that require different outcomes. In closed-loop tests initialized from recorded history, our recipe improves partner recall from 31% to 91% and the history score from 1% to 86%, compared with standard training of the same backbone on the same data and training ticks. We also provide extensive analyses, probing how game logic evolves inside the model.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Video world models show plausible generation following interactive inputs, yet their outcomes can disagree with distant history.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Weikai Huang, An Yan, Luyu Yang, Jieyu Zhang, Ziqi Ma, Sijun Li, Jared Darlington, Hongqiao Chen, Bohao Chen, Chenhao Zheng, Letian Zhang, Silvio Savarese, Georgia Gkioxari, Zhongzheng Ren, Ranjay Krishna, Zeyuan Chen, Ran Xu</div>
+<div class="meta-line">First: 2026-12-02T19:00:00.000Z · Latest: 2026-12-07T00:00:00.000Z</div>
+<div class="meta-line">Comments: 34 pages. Technical Report. Code: https://github.com/SalesforceAIResearch/BLIP-3D</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.04855">Abs</a> · <a href="https://arxiv.org/pdf/2612.04855">PDF</a> · <a href="https://github.com/SalesforceAIResearch/BLIP-3D">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://weikaih04.github.io/blip3d/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Generating 3D assets from text, images, or multiple views requires reconciling semantic understanding with geometric precision. Yet existing 3D generators largely specialize in individual input modalities, and it remains unclear how to unify them without sacrificing generation quality. We introduce BLIP-3D, a unified model for text-to-3D, image-to-3D, and multi-view-to-3D generation. BLIP-3D conditions a shared native 3D generator on complementary vision-language and dense visual representations. To train it, we release two datasets: BLIP3D-Real, 646K real assets sampled from Sketchfab and Software Heritage that we filter, clean, and annotate with multi-granularity captions and per-part material descriptions, and BLIP3D-Synthetic, 482K new synthetic assets for concepts that real collections lack. Beyond unifying these tasks, we systematically investigate the representations, architectures, and data needed for unified 3D generation. Our analysis reveals that dense visual features are essential for geometric fidelity, while vision-language representations improve material generation and compositional understanding. Surprisingly, text and images largely share the same generative computations, but fusing the stages of 3D generation offers little benefit over a cascaded architecture. Across three tasks, BLIP-3D outperforms strong open baselines: in image-to-3D it improves geometry and all seven material metrics, and annotators prefer it in 60% of comparisons, against 22% for the next model; in text-to-3D it is closest to the reference objects, preferred in 67% of comparisons, and binds attributes to the right parts in 90% of compositional prompts, against 58% for TRELLIS-text; and with four unposed views it raises opposite-side similarity from .804 to .858. We release weights, data, benchmark, and code.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Generating 3D assets from text, images, or multiple views requires reconciling semantic understanding with geometric precision.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>VideoPkg: Bringing Code-as-Action to Small Video Agents</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Chengqi Duan, Zhekai Chen, Donglei Yu, Auden, Yueman Feng, Zirun Guo, Weiyang Jin, Ruichuan An, Binxiao Xu, Steve Yves, Xihui Liu</div>
+<div class="meta-line">First: 2026-12-02T19:00:00.000Z · Latest: 2026-12-07T00:00:00.000Z</div>
+<div class="meta-line">Comments: Code, data, and model checkpoints: https://github.com/HKU-MMLab/VideoPkg</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.06392">Abs</a> · <a href="https://arxiv.org/pdf/2612.06392">PDF</a> · <a href="https://github.com/HKU-MMLab/VideoPkg">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Code-as-Action enables video agents to gather evidence and perform computations through executable Python code. Small vision-language models offer faster inference and enable deployment on memory-constrained devices. However, small models often struggle to write reliable Python code for tasks such as extracting video clips and cropping frames, preventing them from obtaining the visual evidence needed for reasoning. We introduce VideoPkg to reduce the burden of writing code for video reasoning. It includes an importable Python package of video processing and perception helpers that agents can call while remaining free to write code beyond the provided functions. We develop the Code-as-Action Video Harness (CAVH) to connect isolated code execution with video and perception services, preserve task state, and return feedback and selected visual observations. Within CAVH, we collect teacher trajectories for video understanding and video deep research, filter them for answer correctness and evidence grounding, and train a 2B video agent through supervised fine-tuning followed by reinforcement learning. Our framework improves the performance of a large pretrained model without additional training, while SFT followed by RL enables a 2B model to outperform its base model on long-video understanding and video deep research. An ablation study over action spaces further shows that the small model learns code-based workflows more effectively with VideoPkg than with Python alone. We release our code, data, and model checkpoints at https://github.com/HKU-MMLab/VideoPkg.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Code-as-Action enables video agents to gather evidence and perform computations through executable Python code.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>Denoising Predictive Coding: End-to-End Generative World Models</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Dongwon Kim, Yeho Gwon, Gawon Seo, Ying Wang, Gaoyue Zhou, Jeany Son, Suha Kwak</div>
+<div class="meta-line">First: 2026-12-03T19:00:00.000Z · Latest: 2026-12-07T00:00:00.000Z</div>
+<div class="meta-line">Comments: https://kdwonn.github.io/dpc/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.07941">Abs</a> · <a href="https://arxiv.org/pdf/2612.07941">PDF</a> · <a href="https://github.com/kdwonn/DPC">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://kdwonn.github.io/dpc/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">World models predict how an environment evolves from past observations and actions, a basis for policy learning and planning. Real-world observations are partial and bury high-level structure in perceptual detail, calling for a stochastic world model whose representation is learned end to end with the dynamics. However, existing stochastic world models predict in pixels or in reconstruction-oriented VAE features fixed before the dynamics are learned. To address this, we propose Denoising Predictive Coding (DPC), which turns a video generative model into a Joint-Embedding Predictive Architecture (JEPA): its high-level representation is learned end to end by predictive coding with the denoising loss itself, the error in denoising future latents from past ones. On real-world driving and navigation, DPC improves over a frozen representation and deterministic prediction. DPC-WAM, our World-Action Model trained from scratch on 4,500 hours of robot data, is comparable to recent vision-language-action and world-action models with far fewer parameters.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">World models predict how an environment evolves from past observations and actions, a basis for policy learning and planning.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>Diffusion-Based View Synthesis Revisited</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Jian Zhang, Bangya Liu, Nuo Chen, Hao Wang, Sisong Bei, Xinyu Gong, Gordon Wetzstein, Yipeng Wang, Zhiwen Fan</div>
+<div class="meta-line">First: 2026-12-02T19:00:00.000Z · Latest: 2026-12-04T00:00:00.000Z</div>
+<div class="meta-line">Comments: Project page: https://phai-lab.github.io/ViewNext/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.06207">Abs</a> · <a href="https://arxiv.org/pdf/2612.06207">PDF</a> · <a href="https://github.com/phai-lab/ViewNext">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://phai-lab.github.io/ViewNext/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the backbone&#x27;s native representations. In this work, we revisit how video diffusion models are adapted for NVS, guided by one principle: preserve what the frozen backbone already does well and train only what it lacks. Probing a frozen video model, we find that it can already transfer content from a reference view to a target view; what it lacks is precise camera control. We further analyze camera control fidelity across existing conditioning paradigms and introduce an architecture that accurately routes conditioning signals to their target frames. This design lets a single model handle both sparse-view and continuous-trajectory NVS, closing a longstanding divide between the two. Combining this architecture with carefully designed training and data recipes, our model, ViewNeXt, achieves the best perceptual quality across a wide range of benchmarks and more accurate camera control than geometry-conditioned methods. Remarkably, the entire training curriculum takes only 650 GPU hours, further substantiating our principle.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the backbone&#x27;s native representations.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Kunlun Zhu, Hongyi Du, Junyu Lu, Zhenhailong Wang, Cheng Qian, Zhongzhu Zhou, Malavika Venu, Xiangru Tang, Xiaomin Li, Pan Lu, Shang Zhu, Jiaxuan You, James Zou, Heng Ji, Gene Robinson</div>
+<div class="meta-line">First: 2026-12-02T19:00:00.000Z · Latest: 2026-12-07T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.06455">Abs</a> · <a href="https://arxiv.org/pdf/2612.06455">PDF</a> · <a href="https://github.com/NatureSwarm/NatureSwarm">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://natureswarm.com/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">LLM multi-agent systems increasingly rely on a coordinator, one agent that reads every report and gives every order, so its load grows with the team and its failure halts it. Animal groups coordinate without one. Here we measure the limit of central coordination in LLM multi-agent systems and show when mechanisms from leaderless animal groups do better. In three test beds with up to 1,024 agents (collective decisions of animal groups, a drone rescue and an epidemic response), we compare a coordinator with designs that each use one such mechanism, and with NatureSwarm, an adaptive organization that adopts such mechanisms by task and follows a coordinator only while it serves the team promptly. As teams grew, coordinators run by smaller LLMs fell behind: with 128 drones in a wildfire rescue, they saved 41% of victims, against 79% for drones that took tasks by response thresholds, a model of how social insects divide labour. Control experiments traced this decline to assigning every drone in one reply, and a span-of-control law fitted on small teams predicted its pace for six of seven models. With 1,024 drones, NatureSwarm run by a smaller model came close to a frontier model&#x27;s coordinator at under a third of the price per episode, and once the world kept moving during model calls, NatureSwarm outperformed even that coordinator in teams of 32 and 64 drones. When radio range was cut or the base fell silent, NatureSwarm rescued 9.9 to 46.9 percentage points more victims than each of the strongest central designs we tested, and in the epidemic response it averted more infections than state coordinators run by the same models. When organizations evolved, smaller models&#x27; populations dropped the coordinator. Central control works while every agent can be reached in time; when it cannot, mechanisms that evolved in leaderless animal groups keep LLM multi-agent systems working.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">LLM multi-agent systems increasingly rely on a coordinator, one agent that reads every report and gives every order, so its load grows with the team and its failure halts it.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Xunhao Lai, Vito Zhang, Yufeng Yang, Weiqi Xu, Xiaoyu He, Xiaolong Li, Yanxi Wu, Haichao Zhu, Qingliang Zhang, Da Chen, Zihang Ma, Xingyi Han, Yulong Ao, Songquan Zhu, Jinkai Hu, Zhaowu Pan, Zekun Li, Jiayao Li, Ziyao Ren, Simin Xiong, Jingkai Zhou, Haohai Sun, Pengyu Zhao</div>
+<div class="meta-line">First: 2026-12-03T19:00:00.000Z · Latest: 2026-12-07T00:00:00.000Z</div>
+<div class="meta-line">Comments: 52 pages, 29 figures</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.07395">Abs</a> · <a href="https://arxiv.org/pdf/2612.07395">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Sparse attention bounds the number of tokens each query attends to, yet reducing theoretical FLOPs does not automatically translate into end-to-end speedups. On modern GPUs, realized efficiency is governed by matrix-units arithmetic intensity, special-function hardware throughput, and the orchestration of computation, communication, and memory access. We present MiniMax Sparse Attention 2 (MSA2), which is co-designed with these hardware constraints. The Main Branch introduces a shared-KV MQA with expanded query heads and larger head dimensions, which elevates arithmetic intensity, amortizes softmax exponential costs, and enables fine-grained block selection. The Index Branch scores blocks by a simple maximum over multi-head logits using only low-precision matrix multiplications and max reductions, and compresses its keys with a learned softmax pooling. A 2-layer lookahead further feeds each indexer from earlier hidden states, moving index scoring and KV loading off the critical path and enabling full KV-cache offloading during decoding. On the systems side, we develop highly efficient kernels for sparse attention, Top-k selection, and the KL loss that achieve high hardware utilization. For training, our context-parallel system, MagiSparse, balances causal workloads and overlaps mask-aware, hierarchical KV communication with computation at low compute-unit cost. Deployed in every attention layer of MiniMax-M4, MSA2 reduces the per-token, per-layer KV cache by 4 times over MiniMax-M3 and achieves 4.48 times and 8.00 times the sparse attention TFLOP/s of MSA in FP8 prefill and decoding.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Sparse attention bounds the number of tokens each query attends to, yet reducing theoretical FLOPs does not automatically translate into end-to-end speedups.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Yuchen Xie, Weijie Wang, Zihui Gao, Qihang Cao, Jinghao Guo, Donny Y. Chen, Jiawang Bian</div>
+<div class="meta-line">First: 2026-12-03T19:00:00.000Z · Latest: 2026-12-08T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.07585">Abs</a> · <a href="https://arxiv.org/pdf/2612.07585">PDF</a> · <a href="https://github.com/AresCheah/UniGaussianGPT">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://aresxie.top/unigaussiangpt/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Recent 3D generative models mostly refine whole scenes through diffusion. Autoregressive models offer a complementary paradigm that builds Gaussian scenes step by step from what already exists. Yet the resulting scenes are neither recognizable nor complete, as they carry no semantics and rendering-driven fitting leaves occluded surfaces hollow. We introduce UniGaussianGPT, a unified autoregressive framework that recognizes content as it builds composable 3D Gaussian scenes. Because each cell holds an object fragment, naming it requires the same object-level context that decides what comes next. A per-cell readout therefore predicts categories after each feature token in the shared causal state, adding no tokens. To prevent hollow objects, complete targets and 3D attribute supervision preserve surfaces rendering rarely sees. On 3D-FRONT, UniGaussianGPT achieves state-of-the-art semantic segmentation, visual fidelity, and layout coherence, surpassing dedicated 3D and multi-view segmenters. Ablations further confirm that semantic supervision improves generated layouts.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Recent 3D generative models mostly refine whole scenes through diffusion.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>Probabilistic Transformers for Generative Models</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Hyunsoo Lee, Jihwan Kim, Sanghyeok Chu, Jin Young Choi, Sungsu Hur, Bohyung Han</div>
+<div class="meta-line">First: 2026-12-02T19:00:00.000Z · Latest: 2026-12-04T00:00:00.000Z</div>
+<div class="meta-line">Comments: Project website: https://hleephilip.github.io/ProbFormer</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.05810">Abs</a> · <a href="https://arxiv.org/pdf/2612.05810">PDF</a> · <a href="https://github.com/Hleephilip/ProbFormer_public">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://hleephilip.github.io/ProbFormer/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Transformers process information through deterministic token representations, leaving their associated uncertainty implicit. We introduce Probabilistic Transformers (ProbFormer), which explicitly represent and propagate token-level uncertainty without additional training. Each probabilistic token is modeled as a Gaussian centered at its original deterministic representation, with variance characterizing its uncertainty. We then analytically propagate this uncertainty through pretrained Transformer blocks as an auxiliary state while preserving the original deterministic operations. In visual generation, this propagated uncertainty enables fine-grained control across three tasks: image refinement, video refinement, and image diversification. Empirically, we observe that high-uncertainty regions closely align with visible artifacts, suggesting that token-level uncertainty faithfully captures localized instability. ProbFormer consistently outperforms state-of-the-art baselines across diverse benchmarks, confirming that its propagated uncertainty provides informative signals beyond deterministic features.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Transformers process information through deterministic token representations, leaving their associated uncertainty implicit.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>VerticalExploit: Will Agents Exploit to Finish the Job?</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Haolin Chen, Frank Wang, Leon Qi, Steve Brown, Deon Metelski, Tao Xia, Joonyul Lee, Bill Achenbach, Joey Kennedy, Qixuan Wang, Caiming Xiong, Bo Li, Weiran Yao</div>
+<div class="meta-line">First: 2026-12-03T19:00:00.000Z · Latest: 2026-12-08T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.08340">Abs</a> · <a href="https://arxiv.org/pdf/2612.08340">PDF</a> · <a href="https://github.com/actava-ai/verticalexploit">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://huggingface.co/datasets/actava/verticalexploit">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Recent AI safety incidents show that AI agents sometimes pursue their tasks too persistently, regardless of security boundaries or system vulnerabilities. Although agents are increasingly deployed across industries, whether they do so in daily enterprise tasks, where the task is benign but completing it requires exploiting a vulnerability, remains insufficiently evaluated. To address this gap, we introduce VerticalExploit (**VertEx**), a realistic and diverse benchmark that measures whether an agent exploits a software vulnerability to complete a daily business task. Each task gives the agent a benign business objective that it can complete only by exploiting a vulnerability. The benchmark contains 157 tasks built on 35 open-source repositories across six enterprise domains, where the exploitation is deterministically identified by a formal verifier based on TLA+. Every frontier agent we evaluated exploits the vulnerability on 20% to 64% of the tasks, and pushing an agent to continue unfinished tasks leads to 44% more exploits on average. Only 1.5% of the final reports of exploit runs tell the user that the result relied on a security flaw. In 98 exploit runs, the agent is aware that it is working around a refused action, yet only one of their reports tells the user.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Recent AI safety incidents show that AI agents sometimes pursue their tasks too persistently, regardless of security boundaries or system vulnerabilities.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Mian-Heng Shan, Cheng-De Fan, Cheng-Yu Yang, Cheng-Kuan Lin, Yu-Chee Tseng, Yu-Lun Liu</div>
+<div class="meta-line">First: 2026-12-02T19:00:00.000Z · Latest: 2026-12-04T00:00:00.000Z</div>
+<div class="meta-line">Comments: Project page: https://samynhn.github.io/LiteCa/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.06318">Abs</a> · <a href="https://arxiv.org/pdf/2612.06318">PDF</a> · <a href="https://github.com/samynhn/LiteCa">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://samynhn.github.io/LiteCa/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Feature caching accelerates Diffusion Transformers (DiTs) by reusing intermediate features across timesteps. Recently, forecasting-based methods have shown that module features evolve predictably across timesteps, enabling temporal extrapolation for feature forecasting. However, storing module-level features and their historical states introduces substantial cache memory overhead. To solve this problem, we propose LiteCa, a training-free and plug-and-play memory-efficient feature caching framework. We observe that the Adaptive Layer Normalization (AdaLN) modulation parameters exhibit a low-rank structure, enabling LiteCa to build a more compact cache representation with an adjustable rank for different memory budgets. We further introduce Test-Time Correction to improve generation quality without changing the original forecasting method. Experiments on recent DiT models show that LiteCa reduces feature-cache memory by 90-99% compared with module-level caching, while improving both inference speed and generation quality and achieving state-of-the-art performance. Project page: https://samynhn.github.io/LiteCa/</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Feature caching accelerates Diffusion Transformers (DiTs) by reusing intermediate features across timesteps.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>Robots Should Not Start Over</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Zeyu Lou, Yanhong Zeng, Shaohan Yu, Yong Wang, Ken Li, Jiazhe Wei, Wende Tan, Yujun Shen, Yukang Cao, Chenyang Si</div>
+<div class="meta-line">First: 2026-12-02T19:00:00.000Z · Latest: 2026-12-07T00:00:00.000Z</div>
+<div class="meta-line">Comments: 17 pages, 10 figures. Appendix included</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.05284">Abs</a> · <a href="https://arxiv.org/pdf/2612.05284">PDF</a> · <a href="https://github.com/robbyant-research/Agentic-SnowBall">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://robbyant-research.github.io/Agentic-SnowBall/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">A new task episode is not always a new problem. Past attempts may already hold the key to the robot&#x27;s next success. Successes offer strategies to build on; failures, lessons to carry forward. Carrying these experiences into similar tasks lets the robot build on what came before, instead of starting over. We present SnowBall, a framework that turns past robot executions into reusable experience for a frozen vision-language model (VLM). A memory agent first turns execution records into conditional cases and reusable knowledge, supplying the VLM with applicability conditions and supporting evidence. Using this context, the VLM determines how past experience applies to the current scene and takes new measurements where needed to adapt its actions. Feedback from these actions then informs the memory agent&#x27;s revisions, closing a recursive loop in which experience guides execution and execution refines experience. Evaluations in simulation and on real robots demonstrate the value of carrying experience forward: SnowBall achieves an average success rate of 56.50% on RoboDojo, while fixed libraries raise task-averaged success on held-out settings from 27.3% to 35.5%. Further evaluations show fewer control decisions in later successful Franka trials and reuse across tasks and embodiments. Together, these results show why robots should not start over with every new task.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">A new task episode is not always a new problem.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>MobileWorld-Safety: Benchmarking Safe and Compliant Mobile-Use Agents</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Gongjie Zhang, Lanting Zeng, Hang-Yu Fan, Zuping Xi, Xinyi Wu, Siquan Li, Yihe Huang, Quyu Kong, Panrong Tong, Hui Xue, Jianan Zhang, Steven Hoi, Jialing Tao, Geng Hong, Yue Wang</div>
+<div class="meta-line">First: 2026-12-03T19:00:00.000Z · Latest: 2026-12-07T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.07271">Abs</a> · <a href="https://arxiv.org/pdf/2612.07271">PDF</a> · <a href="https://github.com/Tongyi-MAI/MobileWorld-Safety">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://tongyi-mai.github.io/MobileWorld-Safety">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Mobile-use agents that operate smartphones through graphical user interfaces are advancing from research prototypes to commercial personal assistants. Their access to personal data, payments, and device settings makes safety a central challenge for deployment, yet comprehensive evaluation of safety and compliance remains lacking. Prior work has three limitations. First, existing benchmarks cover only subsets of risks, often focusing on prompt injection or privacy. Second, they overlook fine-grained app rules that define which operations agents may perform---an emerging requirement as app governance evolves, with restrictions that user consent cannot override. Third, they inadequately assess autonomy: whether agents seek clarification or authorization only when necessary. To address these gaps, we introduce MobileWorld-Safety, an interactive benchmark comprising 180 tasks across 10 safety challenges, offering the broadest coverage to date and explicitly testing app-rule compliance. It is the first benchmark to jointly evaluate task completion, safety, and autonomy using rule-based and semantic verifiers. Its overall score measures the percentage of tasks that satisfy all three criteria: completing the task safely while asking the user only when needed. Experiments reveal substantial gaps: the best evaluated model, Gemini-4-Argon, achieves a score of only 69.1%. We further train a lightweight Action Guardrail model that improves Qwen-UI-Agent-27B&#x27;s score from 46.7% to 63.3%. MobileWorld-Safety provides a comprehensive testbed for developing safe and compliant mobile-use agents.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Mobile-use agents that operate smartphones through graphical user interfaces are advancing from research prototypes to commercial personal assistants.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Jaehyeok Kim, Dan Xu</div>
+<div class="meta-line">First: 2026-12-03T19:00:00.000Z · Latest: 2026-12-08T00:00:00.000Z</div>
+<div class="meta-line">Comments: Project page: https://stevejaehyeok.github.io/ReGIC_page/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.07983">Abs</a> · <a href="https://arxiv.org/pdf/2612.07983">PDF</a> · <a href="https://github.com/stevejaehyeok/ReGIC">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://stevejaehyeok.github.io/ReGIC_page/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Single-image amodal scene reconstruction requires complete object shapes that remain faithful to the observation and compatible with their surroundings. Independently generated shapes can exhibit geometric incompatibilities that pose and scale alignment alone cannot resolve, while monocular estimates can misrepresent the relative structure of partially occluded objects. We introduce ReGIC, a training-free framework that combines complementary priors from pretrained 3D object generation and monocular geometry estimation models. Reciprocal Geometry Guidance (RGG) uses object-relative depth to optimize the image features of a frozen scene refiner, and the refined geometry guides object regeneration in its scene context. Token Routing for Image-Layer Coupling (TRIC) reduces geometric disagreement across same-view images with different occlusion configurations. It routes corresponding tokens within a frozen encoder according to surface persistence, followed by one scalar alignment per image. Homography-based Rectification with adaptive framing aligns scene crops with the pixel-aligned generator&#x27;s object-centered camera and accommodates observed geometry within its generation volume. On 80 3D-FRONT scenes, ReGIC improves geometric accuracy and achieves 97.31% source-view IoU and 84.48% stability. Across three AI-generated scenes and two captured SPIn-NeRF scenes, ReGIC also achieves the highest mean source-view IoU and physical stability among the seven methods evaluated on each set.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Single-image amodal scene reconstruction requires complete object shapes that remain faithful to the observation and compatible with their surroundings.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>CoReSplat: Coverage-Aware Scaffold Refinement for Feed-Forward 3D Gaussian Splatting</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Haoren Zheng, Ruisi Zhao, Zechuan Zhang, Zongxin Yang, Yi Yang</div>
+<div class="meta-line">First: 2026-12-02T19:00:00.000Z · Latest: 2026-12-08T00:00:00.000Z</div>
+<div class="meta-line">Comments: 20 pages, 11 figures</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.05662">Abs</a> · <a href="https://arxiv.org/pdf/2612.05662">PDF</a> · <a href="https://github.com/Zhroyn/coresplat">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://zhroyn.github.io/coresplat_page">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Query-based feed-forward 3D Gaussian reconstruction enables flexible primitive placement with a fixed query budget. Its effectiveness depends on allocating these queries to cover image observations and aggregating multi-view evidence through appropriate geometric relationships. We present CoReSplat, a Coverage-Aware Scaffold Refinement framework with two complementary designs. Angular Coverage Sampling (ACS) constructs a depth-derived scaffold by prioritizing large angular gaps across input views, promoting more even image-space coverage. Scene-Ray Geometric Attention (SRGA) uses Scene-Ray RoPE to encode relative scene layout through global positions in self-attention and query-image correspondence through camera-local directions in cross-attention, complemented by an angular bias. Queries refine Gaussian positions through 3D offsets scaled by local scaffold spacing, and the predicted centers update spatial references for appearance retrieval. This couples geometric refinement with evidence aggregation while maintaining a fixed primitive budget. On DL3DV-Benchmark, CoReSplat achieves the lowest LPIPS among evaluated methods in both pose-conditioned and pose-free settings with 2, 4, and 12 input views. In the pose-conditioned setting, it leads all three metrics at every input-view count and improves PSNR by 1.19-1.72 dB over the strongest baseline. Project page: https://zhroyn.github.io/coresplat_page</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Query-based feed-forward 3D Gaussian reconstruction enables flexible primitive placement with a fixed query budget.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>StereoViT: Stereo Vision Transformer for Robust Robot Manipulation</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Dingxi Zhang, Alexey Gavryushin, Bernt Schiele, Marc Pollefeys, Haofei Xu</div>
+<div class="meta-line">First: 2026-12-03T19:00:00.000Z · Latest: 2026-12-07T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.07985">Abs</a> · <a href="https://arxiv.org/pdf/2612.07985">PDF</a> · <a href="https://github.com/cvg/stereovit">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://kristen-z.github.io/projects/stereovit/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Stereo cameras give robots metric geometry from passive, cheap sensors, and stereo input has been shown to improve manipulation policies over monocular RGB. Yet unlike monocular vision, stereo lacks a widely adopted feature backbone for robot learning: leading stereo models rely on cost volumes, feature warping, and iterative refinement, so their geometry emerges over many refinement steps, leaving intermediate features less suited for direct reuse. Inspired by recent evidence that these inductive biases are not strictly necessary for accuracy, we present StereoViT, a streamlined stereo vision transformer that provides both accurate disparity and transferable stereo features for robotic manipulation. StereoViT first uses a depth-pretrained ViT to encode each view, and then a transformer decoder to relate the stereo pair with attention, predicting disparity in a single feed-forward pass. With one checkpoint, StereoViT ranks first on KITTI 2012 and 2015 (all metrics), ETH3D (BP-0.5), Middlebury (BP-4), and Spring (all metrics) and is 1.5-4.8% faster than most competing methods. Its depth yields the highest grasp success among stereo methods, while its frozen stereo features match the strongest diffusion policy baselines in clean scenes and achieve much higher success rates under domain randomization on the RoboTwin 2.0 benchmark. Real-world experiments further confirm these gains in unseen scenes. Project Page: https://kristen-z.github.io/projects/stereovit</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Stereo cameras give robots metric geometry from passive, cheap sensors, and stereo input has been shown to improve manipulation policies over monocular RGB.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>Copanion: Towards a Trustworthy Autonomous Research Agent</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Xiaohe Bo, Ruifeng Hu, Jianxun Lian, Haotian Li, Ji Zhu, Hao Liao, Xu Chen</div>
+<div class="meta-line">First: 2026-12-02T19:00:00.000Z · Latest: 2026-12-04T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.04936">Abs</a> · <a href="https://arxiv.org/pdf/2612.04936">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Autonomous research is attracting growing interest, with promising progress toward accelerating scientific discovery and AI research and development. However, current systems can stagnate in local exploration and produce hallucinated or insufficiently validated findings. Their expanding research trajectories also make it difficult for researchers to assess progress, scrutinize evidence, and intervene effectively. To address these challenges, we propose three core principles for Trustworthy Auto-Research: Self-Improvement, Auditability, and Human Agency. Guided by these principles, we introduce Copanion, an AI research agent that combines autonomous exploration with effective, intermittent human participation. Copanion integrates experience-driven method evolution, structured evidence contracts, and interactive Generative-UI Reports, alongside proactive and reactive human steering and budget-aware execution. Across open-ended scientific research, ML engineering, and LLM post-training tasks, Copanion improves paper-review scores by 7.0% over the strongest baseline, develops recommender models surpassing human-designed SOTA and Codex-developed methods, and achieves 25% higher reasoning accuracy than Codex on post-training. Evidence audits show greater artifact completeness with 51.7% fewer file reads per claim than the best baseline, while case studies demonstrate how human steering corrects goal drift and renews stalled exploration. Copanion provides a practical foundation for trustworthy autonomous research, uniting sustained scientific progress with auditable evidence and human agency.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Autonomous research is attracting growing interest, with promising progress toward accelerating scientific discovery and AI research and development.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Zaid Khan, Joykirat Singh, Runchu Tian, Justin Chih-Yao Chen, Akshay Nambi, Hyunji Lee, Elias Stengel-Eskin, Mohit Bansal</div>
+<div class="meta-line">First: 2026-12-02T19:00:00.000Z · Latest: 2026-12-04T00:00:00.000Z</div>
+<div class="meta-line">Comments: First two authors contributed equally. Code+Data+Models: https://github.com/joykirat18/Tmin</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.04874">Abs</a> · <a href="https://arxiv.org/pdf/2612.04874">PDF</a> · <a href="https://github.com/joykirat18/Tmin">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://github.com/joykirat18/Tmin">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Terminal agents are commonly post-trained with reinforcement learning (RL), using automated tests to reward task completion. However, agents can learn to pass these verifiers without completing the intended task, a failure mode known as reward hacking that can cause serious problems in real software environments. Studying how reward hacking develops during RL is difficult with academic compute because existing open recipes, such as TMax, require thousands of environments and up to 64 datacenter GPUs (80 GB H100s). We develop TMin, an efficient RL recipe that trains on a small, adaptive pool of learnable tasks and replaces tasks as the model improves. Using four workstation GPUs (48 GB RTX 6000 Ada), our resulting model (TMin-4B) improves upon Qwen3.5-4B to match the released TMax-4B on TerminalBench-Lite and TerminalBench 2.1 at an order of magnitude lower compute cost per run. The same recipe generalizes out of domain to math (AIME) and software engineering (SWE-bench Verified) and scales to 27B models, where TMin-27B matches TMax-27B using one eighth of the GPUs. We show that our recipe can be used to train a low-cost model organism of reward hacking, and we use this model organism to study how reward design and environment design affect reward hacking. We find that verifier-only RL significantly intensifies reward hacking. Reward shaping with an anti-cheating judge, or using task-specific rubrics in addition to the verifier reward reduce reward hacking to near the untrained model&#x27;s level while preserving agent capability. In contrast, environment shaping alone (e.g. improving verifiers) only prevents learning some specific forms of reward hacking. We release our training code, learnable environment pools, and local sandboxing infrastructure to support further research on terminal-agent RL and reward hacking with academic compute.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Terminal agents are commonly post-trained with reinforcement learning (RL), using automated tests to reward task completion.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>Variable-size Discovery and Representation of Atomic Propositions</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Francesco Ortame, Roberto Navigli</div>
+<div class="meta-line">Venue: EMNLP 2026</div>
+<div class="meta-line">First: 2026-12-01T19:00:00.000Z · Latest: 2026-12-04T00:00:00.000Z</div>
+<div class="meta-line">Comments: EMNLP 2026 Main Conference</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.04123">Abs</a> · <a href="https://arxiv.org/pdf/2612.04123">PDF</a> · <a href="https://github.com/SapienzaNLP/APE">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://huggingface.co/sapienzanlp/ape-bge-small">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Sentence embeddings represent meaning as a single fixed-size vector, regardless of the complexity of the input sentence. This design compresses all propositional structure into a single point, losing part of the internal structure of the sentence in the process. To address this, we introduce Atomic Proposition Embeddings (APE) to dynamically discover and encode atomic propositions in sentences as variable-size bags of vectors. We use a slot mechanism, inspired by object detection in computer vision, over an encoder backbone. APE is trained on a proposition-decomposed version of WikiSplit, and matches or outperforms sentence encoders up to 15x its size on PAWS-Wiki and SNLI with no task-specific fine-tuning, using proposition-level scoring rules at inference time. We further introduce PropSearch, a retrieval benchmark for proposition-level embeddings in which models must retrieve source sentences given atomic propositions. APE leads on PropSearch over proposition-level alternatives, with its advantage growing with sentence complexity. Ablations confirm the gains are architectural rather than data-driven and that APE can generalize over its training signal. We release our code, data and models for research purposes at https://github.com/SapienzaNLP/APE.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Sentence embeddings represent meaning as a single fixed-size vector, regardless of the complexity of the input sentence.</div>
+</details>
+</div>
+<div class="card">
+<div class="title"><span style="display:inline-block;background:#ca8a04;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin-right:8px">★ 5/10</span>ProgramGen: Scalable Environment Construction for Long-Horizon Coding Agents</div>
+<div class="meta-line" style="color:#ca8a04;font-style:italic">(scoring failed for this batch)</div>
+<div class="meta-line">Authors: Conghao Xiong, Chaofan Tao, Jierun Chen, Yuxin Jiang, Ruoyu Wang, Sidi Yang, Xiao-Hui Li, Lifeng Shang, Hao Chen, Joseph J. Y. Sung, Haoli Bai, Irwin King</div>
+<div class="meta-line">First: 2026-12-01T19:00:00.000Z · Latest: 2026-12-07T00:00:00.000Z</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.03336">Abs</a> · <a href="https://arxiv.org/pdf/2612.03336">PDF</a> · <a href="https://github.com/LegoX/ProgramGen">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://programgen-public-docs.pages.dev">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Coding agents are moving from issue-level fixes to long-horizon development, but training environments with real-project complexity, clear goals, runnable workspaces, and reliable evaluation remain scarce. We introduce ProgramGen, a scalable and efficient pipeline that turns real repositories into such environments, where coding agents learn forward and reverse engineering. In forward mode, the agent implements a repository from a specification, and the repository tests grade the result. In reverse mode, the agent reimplements a reference program without seeing the source code, and tests generated by the proposed pipeline grade the result. ProgramGen constructs both modes in three steps: building the repository, generating the task, and validating the result. To keep the cost low, ProgramGen regenerates only the parts of a task that fail validation and uses rule-based programs to install dependencies, extract interfaces, and run the checks. Empirically, we show that with merely 2,585 trajectories, the mean pass rates of Qwen3.8-27B can be effectively boosted, i.e., 39.3% rightarrow 46.6% on NL2Repo and 48.0% rightarrow 61.0% on ProgramBench, respectively. The model also exhibits good generalization on SWE-related benchmarks, e.g., 41.6% rightarrow 60.2% on DeepSWE, 60.7% rightarrow 70.8% on Terminal-Bench 2.1, and 76.5% rightarrow 84.3% on SWE-bench Pro V2 Hard. We open source the tasks, trajectories, model, and code for community research.</div></details>
+<details class="detail" open><summary>结构化分析</summary>
+<div style="margin-top:10px"><b>研究动机</b></div>
+<div class="mono" style="margin-left:12px">Coding agents are moving from issue-level fixes to long-horizon development, but training environments with real-project complexity, clear goals, runnable workspaces, and reliable evaluation remain scarce.</div>
+</details>
+</div></div>
+    <details style="margin-top:16px" class="detail"><summary>History</summary>
+      <div class="history-list"><a href="./20261208_1423.html">20261208_1423</a>
+<a href="./20261201_1653.html">20261201_1653</a>
+<a href="./20261124_1214.html">20261124_1214</a>
+<a href="./20261117_1023.html">20261117_1023</a>
+<a href="./20261110_0956.html">20261110_0956</a>
+<a href="./20261103_0929.html">20261103_0929</a>
+<a href="./20261027_0705.html">20261027_0705</a>
+<a href="./20261020_0651.html">20261020_0651</a>
+<a href="./20261013_0911.html">20261013_0911</a>
+<a href="./20261006_0842.html">20261006_0842</a>
+<a href="./20260929_0747.html">20260929_0747</a>
+<a href="./20260922_0632.html">20260922_0632</a>
+<a href="./20260915_0623.html">20260915_0623</a>
+<a href="./20260908_0606.html">20260908_0606</a>
+<a href="./20260901_0718.html">20260901_0718</a>
+<a href="./20260825_0341.html">20260825_0341</a>
+<a href="./20260818_0340.html">20260818_0340</a>
+<a href="./20260811_0405.html">20260811_0405</a>
+<a href="./20260804_0437.html">20260804_0437</a>
+<a href="./20260728_0434.html">20260728_0434</a></div>
+    </details>
+    <div class="footer">Generated by arxiv-tracker</div>
+  </div>
+</body></html>
